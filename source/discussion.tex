@@ -1,0 +1,22 @@
+\section{Interpretation and limitations}\label{sec:discussion}
+
+\paragraph{A length ratio can hide very different absolute lengths.}
+Suppose only the primary reading is made at every site. Then $u=1$, $X=0$ and zero matrices are feasible in \eqref{eq:plan}. Thus $W(S)=1$ and even the class-specific length is of constant order. The full interval already attains a constant ratio.
+
+At the other extreme let $K=1$, take instruments 1 and 2 at every site with $u_{1,12}=0$, and suppose there are at least $c_0n$ disjoint site pairs separated by at most $h\le1$. The calibration constraint gives $|u-X_1|\le n^{-1/2}$. Some such pair has $\eta_i+\eta_j\le(2/(c_0n))^{1/2}$. Applying the two Gram constraints to its difference yields
+\[
+  2|X_1|\le H(h)+4(\eta_i+\eta_j).
+\]
+Indeed each nonnegative Gram increment is at most $H(h)$, and the entrywise error contributes at most $4(\eta_i+\eta_j)$. It follows that $W(S)\asymp n^{-1/2}$ if $h^{2a}\lesssim n^{-1/2}$. The benchmark is then of parametric order at fixed $t$. Both examples have bounded adaptation cost. They differ in the information about the slope.
+
+\paragraph{Why the local construction uses both rescaling and joint constraints.}
+A simple calculation illustrates the danger of using a fixed coefficient on an outer contrast. Take zero means, a center with shift $-B$, a close leaf with shift $B$ and an outer control with shift $qB$. Let $v,w$ be the two unscaled differences sharing the center. Then
+\[
+ \frac{\E_{\rm cand} Q_{v+\kappa w}}{\kappa B}=2-\kappa(q-1).
+\]
+With five labels of shifts $-B,B,8B,64B,512B$, $B=1/(4\cdot512)$, these shifts arise at $\tau=T$ with $\omega_r=1-X_r$, no drift restrictions and independent instrument errors. All lie in a single run. At $\kappa=1/100$ the expression is $-3.11$. Scaling $w$ by $1/U$ and normalizing by $\kappa B/U$ replaces $q-1$ by $(q-1)/U$. The resulting loss of information is included in \eqref{ts:term}. The restriction on $t_0$ in \eqref{ts:gain} is also essential to that argument. If the close shift becomes $B+\delta$, the scaled normalized mean loses another $\delta/(\kappa d)$. It can be negative outside the eligible range even for a true candidate.
+
+Similarly, checking \eqref{eq:Schur} with only one group of leaves at a time allows each group to use the same unit budget. For instance, with $V_p$ equal and a common positive diagonal, the leaf term for $m$ leaves is exactly $m$ times the term for one. This is why \eqref{eq:sumfar} and \eqref{eq:invbudget} have to be proved for the combined contribution.
+
+\paragraph{Scope.}
+The lower bound is for the supremum over layouts in \eqref{eq:risk}. It does not require every layout to realize the exponent. The procedure is an existence construction with potentially many tests and an exact median over a finite coin space. The analysis does not give a practical complexity bound or a leading constant. We have left open a general matching result at vanishing signal scales, the full range $4a\ge D$, and the effect of restrictions on the spatial geometry of the groups. Changing the reference covariance or requiring comparable length around every possible slope would also change the benchmark. No conclusion about those extensions is required for Theorem~\ref{thm:main}.

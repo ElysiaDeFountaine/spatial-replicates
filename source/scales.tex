@@ -1,0 +1,93 @@
+\section{Allocating the cost across error groups}\label{sec:scales}
+
+By \eqref{eq:gridcost} and Theorem~\ref{thm:benchmark}, the upper bound of Theorem~\ref{thm:main} holds whenever
+\[
+ \chi=2^{-R}\log N<X_* ,
+\]
+at a multiplicative cost bounded by $\exp(X_*)$ for any fixed $X_*$. We work henceforth with $\chi\ge X_*$, where $X_*$ will be a sufficiently large absolute threshold depending only on the fixed model parameters. In this range $K\le 2+2\log_2(\log N/X_*)$.
+
+\subsection{The candidate set and the two uses of probability}
+A candidate is $w=(u,X_1,\ldots,X_K)$ in the bounds induced by \eqref{eq:shifts}:
+$T-u\in[t,2t]$, $1+u-X_r\in[1/2,2]$ and $|X_r-X_q|\le d_{rq}$. In particular $|u|\le1$ and $|X_r|<2$. We do not need to fit a full covariance matrix for a candidate. Require first that, for each observed pair,
+\begin{equation}\label{eq:caltest}
+ \sqrt{m_e}\,\dist(1+u-X_r-R_e,[0,u_e])\le C\alpha_0^{-1/2},
+ \qquad \alpha_0=\alpha\exp(-C_0(K+1)^2).
+\end{equation}
+Under the true parameter, identity \eqref{eq:pairs} and bounded fourth moments over independent sites give failure probability at most $\alpha/8$ in total by Chebyshev and a union bound, for sufficiently large $C,C_0$. Further require the tests of Section~\ref{sec:tests}. Define $U_0$ to be the supremum of $|u|$ over the passing candidates, with value zero for an empty set.
+
+For coverage, only the true candidate must pass. For length, fix one representative $(s,\rho)$ and a reference law with $ff^\top\in C_a\cS_S$ where $C_a=64$. We will bound \emph{all} passing candidates at this law. At evaluation $\E R_e=1$. By \eqref{eq:quad} applied to each centered average (or by expanding its eighth moment), $\|\sqrt{m_e}(R_e-1)\|_{L^8}\lesssim1$. Indeed the matrix of that scaled average has bounded $h$ and operator norms. Thus \eqref{eq:caltest} implies
+\begin{equation}\label{eq:calerr}
+ \left(\sum_e m_e q_e^2\right)^{1/2}\le E_K\cZ,\qquad
+ q_e=\dist(u-X_r,[0,u_e]),\qquad E_K=\exp(C(K+1)^2)
+\end{equation}
+with $\cZ\ge1$ and $\E\cZ^8\le C$. For example use the sum of the scaled absolute deviations divided by one plus their number, and add one. We enlarge $\cZ$ by a fixed sum of other variables with the same moment bound in Section~\ref{sec:tests}. The constant in $E_K$ can increase a fixed number of times. No such factor will be applied to the three-label bound of that section.
+
+\subsection{Segments and their scales}
+Sort the nonzero $|X_r|$ in increasing order, breaking ties by label. Split the list into runs wherever the ratio of successive values is strictly greater than eight. A run is effective if it contains both signs and a later run contains a positive label. Cut the sorted list after every effective run, forming $m+1$ segments for $m$ effective runs. If the list is empty take one empty segment. Put
+\[
+ h_0=K-2m,\quad H_0=h_0+2,\quad U=2\cdot8^{H_0},
+ \qquad h'=\fr{(h_0-1)/2}=R-m .
+\]
+Each effective run uses at least two labels and a positive label remains after the last. Thus $m\le R$, $h_0\ge1$ and every segment contains at most $H_0$ labels. The last assertion follows by charging all other nonfinal segments two labels each, and reserving one for the final segment if $m>0$.
+
+A negative shift $-b$ and a positive shift $y_v\in[b/2,3b/2)$ must lie in the same run. Either this run terminates its segment or there are no positive labels in later runs. In particular, if $B$ is the power of two with $B\le b<2B$, every positive shift in the same or an earlier segment then satisfies $y\le8^{H_0}b\le UB$. All positive shifts in later segments exceed $8b$. The range within an entire segment need not be bounded by the range within one run.
+
+Write $\mathcal N_j$ for the distinct negative magnitudes in segment $j$. With $C_M$ fixed and large define
+\begin{align}
+ M&=C_M(H_0+U^2),\qquad L_*=(1+2H_0)(1+M)^{H_0},\notag\\
+ \Phi_j(z)&=z\prod_{b\in\mathcal N_j}
+ \big[1+M\min\{1,(z/b-1)_+\}\big],\qquad z\ge0 .
+ \label{eq:stretch}
+\end{align}
+The ratio $\Phi_j(z)/z$ is nondecreasing. Each differentiated factor has $z/b\le2$, so $1\le \Phi'_j\le L_*$ off the breakpoints and $\log L_*=O(H_0^2)$. Retaining the factor indexed by $b$ gives
+\begin{equation}\label{eq:sep}
+ \begin{aligned}
+ \Phi_j(y)/\Phi_j(b)&\ge(1+M/2)y/b &&(y\ge3b/2),\\
+ \Phi_j(y)-\Phi_j(b)&\ge M \Phi_j(b)(y-b)/b &&(b\le y\le3b/2)
+ \end{aligned}
+\end{equation}
+for $b\in\mathcal N_j$.
+
+Choose fixed $C_Q,C_T$ large and set
+\begin{equation}\label{eq:rec}
+ Q=C_Q H_0^4 L_*^4,\qquad D_{m+1}=\exp(C_T(K+1)^4),\qquad
+ D_j^2=2^j QND_{j+1}\quad(1\le j\le m).
+\end{equation}
+The last scale absorbs the cost of the local tests. The factor $2^j$ makes the costs of the three-label tests summable. For $k=m+1-j$ direct iteration gives
+\[
+ \log(D_j/N)=2^{-k}\{C_T(K+1)^4-\log N\}
+   +\sum_{l=0}^{k-1}2^{-l-1}\{\log Q+(j+l)\log2\}.
+\]
+Since $K=2(k+j-1)+h_0$, the positive terms are at most $C(j+h_0)^4$. The negative term is $-2^{j-1+h'}\chi$. Thus increasing $X_*$ makes $D_j/N$ smaller than $(C_QH_0L_*)^{-10}$ uniformly, and $D_j/D_{j+1}=2^jQN/D_j$ exceeds any prescribed constant multiple of $H_0L_*^2$. At the first segment
+\begin{equation}\label{eq:root}
+ \log\frac{D_1}{N^{1-2^{-R}}}\le
+ C(1+h_0)^4-(2^{h'}-1)\chi\le C'.
+\end{equation}
+For $h_0=1,2$ the polynomial is bounded. For larger $h_0$ the exponential in $h'$ dominates it. This includes $m=0$.
+
+\subsection{Comparison with one feasible point}
+Assign the value $\Phi_j(z)/D_j$ to each magnitude $z=|X_r|$ in segment $j$. Interpolate linearly between the assigned points and the origin, continue beyond the last point along its ray from zero, and extend by oddness. Denote the resulting function by $F$. Use $F(z)=z/D_1$ for an empty list. Apply this same map to the root coordinate $u$. Consecutive points at a cut differ by a factor greater than eight. The secant slope at that cut is nonnegative and at most $8L_* /(7D_{j+1})$ since $D_j/D_{j+1}\gg L_*$. It follows that
+\begin{equation}\label{eq:lip}
+ F\text{ is nondecreasing},\qquad \Lip F\le2L_*/D_{m+1},
+ \qquad |F(z)|\ge |z|/D_1 .
+\end{equation}
+In particular, if $b$ is a negative magnitude in segment $j$ and $y<b$ is a positive shift, then $F(b)-F(y)\le 2L_*(b-y)/D_j$. In a lower segment use $y<b/8$. This one-sided bound keeps the scale of the negative label even when the two magnitudes nearly cancel.
+
+Fix the closed orthant of \eqref{eq:plan} agreeing with the candidate, requiring exact zeros at its zero coordinates. Let $F_i^*$ be the maximum absolute value of coordinate $i$ on this restricted feasible set, with $i=0$ for $u$. It is positive at each nonzero coordinate of the candidate, since a small positive multiple of the candidate satisfies the drift constraints and can use pure errors for the other constraints. Average the $K+1$ maximizers, including their matrices and error vectors. This gives one feasible point, called the anchor, with magnitudes
+$F_i^*/(K+1)\le a_i^0\le F_i^*$ because the signs agree. Write its matrices and error witness as $A^0,B^0,\eta^0$.
+
+For a nonzero candidate put, with $C_\circ$ to be fixed,
+\begin{equation}\label{eq:anchor}
+ \mathcal M=\max_{F_i^*>0}|F(w_i)|/F_i^*,\qquad
+ A=\mathcal M/C_\circ,\qquad
+ z_i=\operatorname{sgn}(w_i)\max\{a_i^0,|F(w_i)|/A\}.
+\end{equation}
+Only $A\ge1$ requires analysis. Call a label active when the second term strictly wins. Write $c_i$ for the magnitude of the new coordinate at a nonpositive site and $Y_p$ for its positive counterpart, using $Y_p$ for a magnitude only in the reconstruction argument. A negative active label of magnitude $b$ in segment $j$ has target magnitude $c$ satisfying
+\begin{equation}\label{eq:active}
+ c=\frac{\Phi_j(b)}{AD_j},\qquad
+ 1\le\frac{AD_j}{(K+1)L_*}\le \frac b{F_b^*}
+ \le C_\circ AD_j,\qquad c/b\le L_* /(AD_j).
+\end{equation}
+Here $F_b^*$ denotes the maximum for that label. The lower comparison uses activity, and the upper one uses $\mathcal M$. The first inequality follows by choosing $C_T$ sufficiently large.
+
+We will prove that if $A\ge C(C_\circ)(1+\cZ)^4$, then $z/C_{\rm rec}$ is feasible in \eqref{eq:plan} for a fixed $C_{\rm rec}$ independent of $C_\circ$. Taking $C_\circ>2C_{\rm rec}$ contradicts maximality at a coordinate attaining $\mathcal M$. This reasoning uses the anchor and the representative only to analyze length. The acceptance rule uses no knowledge of the evaluation class.

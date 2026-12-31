@@ -1,0 +1,73 @@
+% Compile three times with pdfLaTeX. The bibliography is included as TeX.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.06in,headheight=15pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{162E46}
+\definecolor{accent}{HTML}{07675F}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={The cost of adaptation for a spatial slope with replicated measurements},pdfauthor={},pdfsubject={Honest confidence intervals in a Gaussian errors-in-variables experiment}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
+\newcommand{\B}{\mathcal B}\newcommand{\A}{\mathcal A}
+\newcommand{\cS}{\mathcal S}\newcommand{\cE}{\mathcal E}
+\newcommand{\cZ}{\mathcal Z}\newcommand{\cR}{\mathfrak R}
+\newcommand{\T}{^{\mathsf T}}\newcommand{\ind}{\mathbf 1}
+\newcommand{\nn}[1]{\lVert #1\rVert}\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\TV}{\operatorname{TV}}\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\la}{\langle}\newcommand{\ra}{\rangle}
+\newcommand{\fr}[1]{\lfloor #1\rfloor}\newcommand{\Ce}[1]{\lceil #1\rceil}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{ink}\textsc{Honest inference with spatial replicates}\hfil\textit{Preprint}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\allowdisplaybreaks[2]
+\clubpenalty=5000\widowpenalty=5000\displaywidowpenalty=3000
+\emergencystretch=2.4em
+\raggedbottom
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{.22em plus .05em}
+\setcounter{tocdepth}{1}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\textsc{\color{accent}Preprint}\qquad 31 December 2026}\\[1.1em]
+{\fontsize{21}{25}\selectfont\bfseries\color{ink}
+The cost of adaptation for a spatial slope\\[.12em]
+with replicated measurements\par}
+\end{center}
+\begin{abstract}
+At fixed sites we observe a response and noisy measurements of a latent exposure. The errors of different instruments at one site may be correlated, and their covariance can vary across $K$ prespecified groups. We ask how much longer a single honest confidence interval for the slope must be in expectation to adapt to both the smoothness and the radius of the exposure trend. Each comparison interval knows its evaluation class but must cover the entire model. We evaluate length at a common reference covariance, with unit slope and zero response trend. For independent Gaussian sites, fixed positive signal scale, at least two instruments, and baseline H\"older exponent $0<a<\min(1,D/4)$ in dimension $D$, the worst-design ratio has order
+\[
+ (1+\log\log(en))^{(1-2^{-R})/2},\qquad R=\lfloor(K-1)/2\rfloor .
+\]
+The comparison constants are uniform for $1\le K\le n$. The upper bound holds more generally, including for a vanishing known signal scale. We first characterize the benchmark for each design by a second-moment optimization problem. We then combine tests on three groups with local contrasts, controlling the sum of the contributions from all neighboring groups. A layered family of designs and a mixture over smoothness and radius give the matching lower bound.
+\end{abstract}
+\noindent\small\textit{Keywords.} Honest confidence intervals, adaptation, errors in variables, repeated measurements, minimax expected length, covariance estimation.\normalsize
+\begingroup\small
+\setlength{\parskip}{0pt}\vspace{-3pt}
+\tableofcontents
+\endgroup
+\clearpage
+\input{introduction}
+\input{benchmark}
+\input{realization}
+\input{scales}
+\input{tests}
+\input{reconstruction}
+\input{lower}
+\input{discussion}
+\input{references}
+\end{document}

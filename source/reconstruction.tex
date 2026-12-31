@@ -1,0 +1,228 @@
+\section{From passing candidates to a common matrix pair}\label{sec:reconstruction}
+
+Fix an enlarged evaluation law and use \eqref{eq:calerr} and Proposition~\ref{ts:prop} with the same random bound $\cZ$. We will prove
+\begin{equation}\label{eq:goal}
+  \sup_{\rm pass}|u|\le C(1+\cZ)^4 N^{1-2^{-R}}W(S).
+\end{equation}
+The matrix witnesses in \eqref{ts:coarse} can differ across triples. We use only their scalar consequences to build new matrices. Fix a nonzero passing candidate with $A\ge C(C_\circ)(1+\cZ)^4$ in \eqref{eq:anchor}, leaving the threshold constant to be chosen. All signs below refer to the original shifts $x_i$. In particular, removing a center will not change its classification.
+
+\subsection{Corrections with bounded Euclidean norm}
+Assign nonnegative errors $e_i$ to sites, using bold $\mathbf e_i$ for basis vectors in this section. All contributions are added before deciding which centers to retain. The aim is a bound on $\|e\|_2$ independent even of $C_\circ$.
+
+\paragraph{Positive sites and one-sided differences.}
+For every positive site $p$ ensure
+\begin{equation}\label{eq:pos}
+  Y_p\le C H(a_p)+e_p,\qquad
+  Y_p-c_i\le C H(d(i,p))+e_p\quad(x_i\le0).
+\end{equation}
+If the anchor supplies $Y_p$, the difference against a nonpositive site is at most the corresponding signed sum of anchor shifts. Against a positive nearest neighbor, that sum dominates $Y_p$. Applying $B^0-A^0$ to the difference vector bounds the sum by $H(d)$ plus at most $4(\eta_p^0+\eta_i^0)$. Use zero for the dummy. It suffices to use a positive nearest neighbor and the nearest site of each nonpositive label inside the ball of radius $a_p/3$. For larger distances the first bound gives the second since $3^{2a}\le9$. Take the maximum of the required anchor errors for each $p$. Its Euclidean norm over $p$ is bounded by the bounded indegree of positive nearest neighbors and disjointness of the smaller balls.
+
+If the transformed coordinate supplies $Y_p$, the excess against a negative site of magnitude $b$ is at most $(F(y)-F(b))_+/A$ where $y=x_p$. Use $b=0$ for a zero. Apply \eqref{eq:lip} and the reverse tests of \eqref{ts:single} with threshold $p_0=(y+x_i)_+$. Against the positive nearest neighbor this threshold dominates $y$. In each family, rows with $H(d)\ge c_1p_0$ satisfy the bound directly. Charge the others the full $p_0\Lip(F)/A$. Their squared costs sum to at most $(\Lip(F)Z_{\rm loc}/A)^2$ per family. A dummy at distance one can also be treated by boundedness. Thus
+\[
+ \|(e_p)_{x_p>0}\|_2\le C+C E_K\cZ L_* /(AD_{m+1}),
+\]
+absorbing the label counts in $E_K$.
+
+At an active negative center $i$ in segment $j$, the forward first-leaf tests and the one-sided bound following \eqref{eq:lip} give
+\begin{equation}\label{eq:neg}
+              c_i-Y_p\le C S(d(i,p))+e_i,\qquad p\in\mathcal U_i,\quad x_p>0 .
+\end{equation}
+For $y<b$ multiply $(b-y)$ by $2L_* /(AD_j)$, using the nearest leaf of its label, and charge that amount if $S(d)<c_1(b-y)$. For $y\ge b$ monotonicity suffices. The cost per family is bounded by $2L_*Z_{\rm loc}/(AD_j)$. At every negative center, active or otherwise, add to $e_i$ the maximum of the positive errors in its ball and the maximum of $\eta^0$ over the ball including the center and its nearest nonpositive neighbor. These maxima have bounded Euclidean norm under our assumption on $A$, by disjointness and bounded indegree. Empty maxima are zero.
+
+\paragraph{Removing exceptional centers.}
+At an active center write $c=c_i$ and charge $c$ if $b<n^{-1/2}$. This costs at most $L_* /(AD_{m+1})$ in Euclidean norm over all such sites. For other active centers charge $c$ if any of the following occurs, with $\xi>0$ sufficiently small and fixed.
+\begin{itemize}
+\item $S(u_i)<\xi b$.
+\item Among leaves at distances $l$ with $S(l)<\xi b$ there is a shift $y<b/2$, or there are two distinct leaves with shifts below $3b/2$.
+\item A row is counted in \eqref{ts:prefix} or \eqref{ts:cap} for some available combination at this center.
+\end{itemize}
+The first two counts times $b^2$ are bounded by a constant times the sum of the corresponding $Z_{\rm loc}^2$ by \eqref{ts:single}, taking $\xi<c_1/4$. The thresholds are $b$, at least $b/2$, and $b/4$ respectively.
+
+For each single-control row in \eqref{ts:target}, put $l'=\max(h,l_1)$ and add
+\begin{equation}\label{eq:termcharge}
+                 e_i^{\rm end}=cB/(B+S(l')) .
+\end{equation}
+Since $c\le B$, $e_i^{\rm end}(c+S(l'))\ge c^2$. By \eqref{ts:term} its Euclidean cost in a family is at most $(c/B)U^2 Z_{\rm loc}$. Using \eqref{eq:active} and \eqref{ts:local}, the combined bound per label combination for removal and terminal contributions is
+\begin{equation}\label{eq:smallcost}
+ \frac{C L_*}{AD_j}\left\{
+ E_K\cZ(1+C_\circ AD_j)^{1/4}+\ind_{\{j\le m\}}J_N\right\}.
+\end{equation}
+The $U^2$ factor has been included in $E_K$. Each candidate uses one shell for each negative label. The tree term requires a higher segment, so $D_j\ge\sqrt{ND_{m+1}}$ there, and $J_N/\sqrt N$ is bounded. As $\log L_*=O((K+1)^2)$, the choice $D_{m+1}=\exp(C_T(K+1)^4)$ dominates all factors $\exp(C(K+1)^2)$ in the sum over label combinations. In particular, combining \eqref{eq:smallcost} with the preceding positive-site, anchor and first-leaf bounds costs at most $C+C(C_\circ)\cZ A^{-3/4}$ in norm.
+
+\paragraph{Errors involving higher segments.}
+For a tested active center in segment $j$ add
+\begin{equation}\label{eq:far}
+ e_i^{\rm far}=\frac{C_5 L_*^2}{AD_j^2}
+      \sum_v\sum_{k>j}\sum_{y\in k}D_k r_{i,v,y}.
+\end{equation}
+Here $v$ ranges over close positive labels of magnitude in $[b/2,3b/2)$, $y\in k$ over positive labels of segment $k$, and missing terms are zero. Each triple uses just one error vector from \eqref{ts:coarse} regardless of how many outer prefixes are inspected. For fixed $j,k$ there are at most $H_0^3$ choices of the three labels. Since $\sum_{k>j}D_k\le2D_{j+1}$, the triangle inequality yields
+\begin{align}
+ \|e^{\rm far}\|_2
+ &\le\frac{C C_5\cZ}{A}\sum_{j=1}^m
+                  \frac{L_*^2 H_0^3 N D_{j+1}}{D_j^2}\notag\\
+ &\le\frac{C C_5\cZ}{A}\sum_{j=1}^m
+                  \frac{L_*^2 H_0^3}{2^j Q}\ \lesssim\ \cZ/A .
+ \label{eq:sumfar}
+\end{align}
+The norm is taken for one candidate and bounded uniformly over all passing candidates. We never take a coordinatewise supremum of the witnesses before summing. Equation \eqref{eq:sumfar} contains no $E_K$.
+
+Increasing the threshold in $A\ge C(C_\circ)(1+\cZ)^4$ now ensures $\|e\|_2\le C$ independently of $C_\circ$. Set $\beta_i=0$ at zero sites or negative centers with $e_i>10^{-6}c_i$. At every other negative center set $\beta_i=c_i-32e_i$ and call it retained. The local symbol $\beta_i$ is a corrected magnitude, distinct from the slope. We have $\|(c_i-\beta_i)_{x_i\le0}\|_2\le10^6\|e\|_2$.
+
+\subsection{The sum over the leaves of an active center}
+Fix a retained active center of magnitude $b$ in segment $j$ with target $c$. Then $b\ge n^{-1/2}$ and $S(u_i)\ge\xi b$. For any positive label of shift $y\ge b/2$ and any available rank $q$ within its list,
+\begin{equation}\label{eq:raw}
+ S(l_q)\le c_2 B\quad\Longrightarrow\quad q<q_0\le16y/b
+\end{equation}
+by the prefix bound and removal rule. For a higher-segment label in segment $k$, with transformed magnitude $Y$, put $T_y(q)=S(l_q)+Y/q$. Since $Y\ge y/(AD_k)$, \eqref{eq:raw} and its complementary case give
+\begin{equation}\label{eq:floor}
+ T_y(q)\ge c_6 b/(AD_k),\qquad S(l_q)+y/q\le AD_k T_y(q)
+\end{equation}
+for a fixed $c_6>0$.
+
+If there is a leaf with $b/2\le y_v<3b/2$, choose the closest such leaf $v$, breaking ties by site index. Use
+\begin{equation}\label{eq:localP}
+ h=d(i,v),\qquad \Delta=(Y_v-c)_+,\qquad
+ d_*=\min\{c,H(h),S(h)+\Delta+e_i\},\qquad P^2=c^2/d_*.
+\end{equation}
+If no such leaf exists take $d_*=c$ and omit terms involving $v$. Define $V_i=1$ and $V_p=(1-\sqrt{S(d(i,p))}/(\theta P))_+$ on the leaves, with $\theta>0$ a small fixed constant. We show
+\begin{equation}\label{eq:recip}
+ P^2\le C S(u_i),\qquad
+ \sum_{\substack{p\ne v\\ V_p>0,\ p\ \mathrm{leaf}}}\frac1{Y_p}
+          \le\frac1{32P^2}.
+\end{equation}
+In particular every leaf in this sum has $Y_p\ge 2c$. The nearest eligible leaf $v$ may instead have $Y_v$ close to $c$.
+
+\paragraph{Case 1. $d_*\ge\delta_* c$.}
+Here $\delta_*>0$ will be small and fixed. We have $P^2\le c/\delta_*\lesssim S(u_i)$. Choose $\theta$ small enough that $S(l)<\min\{\xi b,c_2B\}$ and $S(l)\le d_*$ throughout the support. The removal rules imply $y\ge b/2$, and at most one leaf there has $y<3b/2$. If present it is $v$. A lower segment is impossible on the support. For each other supported label in the same segment, the number of supported leaves is at most $16y/b$ and $Y\ge c(1+M/2)y/b$ by \eqref{eq:sep}. For a higher-segment label, $q/Y\le16AD_k/b$ at the last supported rank. Thus
+\[
+ c\sum_{p\ne v:\,V_p>0,\ p\ \mathrm{leaf}}Y_p^{-1}
+ \le 32H_0/M+32H_0 L_*D_{j+1}/D_j\le\delta_*/32
+\]
+with the second term omitted in the last segment. Choose $C_M$ and the separation of consecutive $D_j$ sufficiently large. Since $c/P^2=d_*/c$, this proves \eqref{eq:recip}.
+
+\paragraph{Case 2. $d_*<\delta_*c$ and a single outer control.}
+Now $v$ exists and $S(h)\le d_*$, using $S\le H$. Take the nearest nonpositive neighbor or the dummy, or the nearest remaining leaf of any specified same or lower positive label. Write $l$ for its distance and $l'=\max(h,l)$. We claim that for a fixed $\kappa_0>0$,
+\begin{equation}\label{eq:termgeom}
+                        d_*(S(l)+c)\ge\kappa_0 c^2 .
+\end{equation}
+If $d_*=H(h)$, then $H(h)\le B$. The row was not removed in \eqref{ts:cap}, so $H(h)(S(l)+UB)\ge c_3 B^2$. Multiply by $c/(UB)$ and use $c\le B/U$.
+
+Otherwise $d_*=S(h)+\Delta+e_i$. If \eqref{ts:target} holds, use \eqref{eq:termcharge}. If its first or second condition fails, $S(h)>\epsilon B/U$ or $S(h)S(l')>\epsilon^2 B^2/U^2$, and we may take $c\le\epsilon B/U$ by \eqref{eq:active}. The first is impossible and the second suffices. If the third fails, $\delta=(y_v-b)_+>0$ and $\Delta\ge Mc\delta/b$ by \eqref{eq:sep}. Hence
+\[
+  \Delta(S(l')+c)\ge (Mc/b)(c/B)\epsilon_0 B^2/U^2
+                       \ge M\epsilon_0 c^2/(2U^2).
+\]
+We used $S(l')+c\ge(c/B)(S(l')+B/U)$. This includes the skipped terminal tests since their target sets are empty. As $M\ge U^2$ and $S(h)\le c$, the bound $S(l')+c\le2(S(l)+c)$ proves \eqref{eq:termgeom} with a constant independent of $H_0$.
+
+Take $\delta_*<\kappa_0/4$. Then \eqref{eq:termgeom} implies $S(l)\ge\kappa_0P^2/2$. Applying this first to the nonpositive neighbor gives $P^2\lesssim S(u_i)$, and applying it to the other controls excludes all same and lower leaves except $v$ from the support for small $\theta$.
+
+\paragraph{Case 2 continued. Higher segments.}
+For each higher label with a supported leaf take its last supported rank $q$ and abbreviate $T_y=T_y(q)$. We prove
+\begin{equation}\label{eq:invbudget}
+                       c^2\sum_y 1/T_y\le d_*/64.
+\end{equation}
+If $d_*=H(h)$, the hard cap and \eqref{eq:floor} give $b^2\lesssim H(h)AD_k T_y$. Consequently the sum on the left is at most
+$C H(h)H_0L_*^2D_{j+1}/(AD_j^2)$, as small a multiple of $H(h)$ as required.
+In the other case, write $r=r_{i,v,y}$ for this row. If $r\ge c_7 b$, \eqref{eq:floor} gives $b^2\lesssim rAD_kT_y$. For $r<c_7b$, choose $c_7$ small enough to absorb the first term in \eqref{ts:coarse}, and use $r\le(c_7/c_6)AD_kT_y$ in its second factor. In either case
+\[
+ b^2\le C(S(h)+\delta+r)AD_k T_y .
+\]
+Since the segment map has derivative at least one before division by $D_j$ and $Y_v\ge F(y_v)/A$, we have $\delta\le AD_j\Delta$. Summing gives
+\begin{align*}
+ c^2\sum_y 1/T_y
+ &\le C L_*^2(S(h)+\Delta)\sum_y D_{k(y)}/D_j
+       +\frac{C L_*^2}{AD_j^2}\sum_y D_{k(y)}r_{i,v,y}\\
+ &\le C H_0L_*^2\frac{D_{j+1}}{D_j}(S(h)+\Delta)
+       +(C/C_5)e_i^{\rm far}.
+\end{align*}
+Take $C_5$ and the consecutive scale ratios large enough to make both coefficients at most $1/128$. This proves \eqref{eq:invbudget}. Each $T_y\ge64P^2$, whereas $S(l_q)\le\theta^2P^2$. Thus $q/Y\le 2/T_y$, proving \eqref{eq:recip} after summation. Empty sums require no bound involving $D_{j+1}$.
+
+In either case, a supported $v$ satisfies $S(h)\le d_*$ and $Y_v\ge c/2$ by \eqref{eq:neg}, choosing $\delta_*$ small in Case 2 and $\theta^2$ sufficiently small compared with $\delta_*^2$ in Case 1. If $\rho=0$, the removal test for $S(u_i)$ leaves no active center.
+
+\subsection{Clipping and positive semidefiniteness}
+For positive sites set
+\begin{equation}\label{eq:clip}
+ y'_p=\min\{Y_p,C_1H(a_p),\min_{i:x_i\le0}(\beta_i+C_2H(d(i,p)))\}.
+\end{equation}
+Omit the last minimum when empty. Choose $C_1$ larger than twice the constants in \eqref{eq:pos}, then $C_2$ sufficiently large compared with $C_1$. The first cap removes at most $e_p$. A strict further reduction requires $C_2 H(d(i,p))<C_1 H(a_p)$ and thus $d(i,p)<a_p/3$. Such a witness cannot be used by another positive site. The additional reduction is at most $e_p+c_i-\beta_i$ by \eqref{eq:pos}. Hence $\|(Y_p-y'_p)_p\|_2\le C$.
+
+For each retained center construct a star, consisting of the center and the leaves with $V_p>0$. For centers supplied by the anchor we specify $P$ below and use the same formula for $V$. The following properties will hold in both constructions:
+\[
+ P^2\lesssim S(u_i),\quad c\lesssim S(u_i),\quad
+ d(i,p)<u_i/16,\quad Y_p\ge c/2\quad(V_p>0).
+\]
+The distance assertion follows from the first bound by taking $\theta$ small, since $s\le1$. On these leaves only the cap from the center itself can reduce $Y_p$. In fact $e_p\le e_i\le10^{-6}c$, excluding the first cap by \eqref{eq:pos}. At another nonpositive site $k$, $d(k,p)\ge15u_i/16$, whereas \eqref{eq:pos} gives $Y_p\le c+C H(d(i,p))+e_p\lesssim H(u_i)$. This excludes the outside cap. If $Y_p\ge2c$, then $Y_p/2\le Y_p-c\le C H(d(i,p))+e_p$, so even the center cap is inactive.
+
+Put a column $8PV$ on the smooth side, extended by zero off the star. On the rough side add the diagonal with entries $-\beta_i$ at the center and $y'_p$ at the leaves to the outer product of this column. The resulting matrix is positive semidefinite precisely when
+\begin{equation}\label{eq:Schur}
+          \frac{\beta_i}{64P^2}+\beta_i\sum_{p:V_p>0,\ p\ \mathrm{leaf}}
+                         \frac{V_p^2}{y'_p}\le1 .
+\end{equation}
+Indeed, holding the center coefficient at one and minimizing
+$64P^2(1+\sum V_p t_p)^2+\sum y'_p t_p^2$ gives the reciprocal of the parenthesized sum $1/(64P^2)+\sum V_p^2/y'_p$. All supported leaf corrections $y'_p$ are positive because the sites are distinct.
+
+\paragraph{Active centers.}
+The center and all leaves other than $v$ contribute at most $d_*/(16c)$ to \eqref{eq:Schur} by \eqref{eq:recip}. If $v$ is supported and clipped, $y'_v-\beta_i=C_2 H(h)\ge C_2d_*$. If it is supported and unclipped,
+\[
+ y'_v-\beta_i\ge\Delta-C S(h)+31e_i,\qquad
+ \beta_i(1-V_v^2)\ge\sqrt{S(h)d_*}/(2\theta).
+\]
+The first bound uses \eqref{eq:neg} when $Y_v<c$ and the second uses $1-(1-z)^2\ge z$ on $[0,1]$. Since $S(h)\le d_*$, choosing $(2\theta)^{-1}\ge C+1$ gives $y'_v-\beta_i V_v^2\ge S(h)+\Delta+e_i\ge d_*$. If $y'_v\le2c$ the remaining fraction of the unit budget is at least $d_*/(2c)$. Otherwise it is at least $1/2$. This proves \eqref{eq:Schur}.
+
+\paragraph{Centers supplied by the anchor.}
+Write $y_p^0$ for the anchor's positive magnitude and $k$ for the nearest nonpositive neighbor or dummy. Local contrasts with coefficient norms at most two in $\ell_1$ have bilinear error at most $8e_i$ by the construction of $e_i$. Applying the two anchor forms to differences from the center gives
+\[
+ c\le S(u_i)+8e_i,\qquad
+ y_p^0\le c+H(d(i,p))+8e_i\quad(p\in\mathcal U_i,\ p\ne i).
+\]
+In particular no such center is retained if $\rho=0$. The two cases below are needed because the anchor itself has not been stretched.
+
+Suppose first that $y_p^0\le\beta_i+C_2H(d(i,p))$ on every leaf of the ball. Include $k$ among the controls with penalty $y_k^0=0$ and put $s_p=\sqrt{S(d(i,p))}$. For each probability vector $t$ on these controls, apply $B^0\succeq0$ to $\mathbf e_i-\sum t_p\mathbf e_p$. The contribution of the shift at $k$ is nonpositive, and the triangle inequality in a Gram factor of $A^0$ yields
+\[
+ Q_*=\min_t\left\{(\sum t_p s_p)^2+\sum y_p^0t_p^2\right\}
+             \ge c-8e_i\ge\beta_i .
+\]
+At a minimizer put $L_0=\sum t_p s_p>0$. The first-order inequalities are $L_0s_p+y_p^0t_p\ge Q_*$ with equality at positive weights, by averaging the derivatives. Thus $P=Q_*/L_0$ satisfies $\sqrt{Q_*}\le P\le s_k$, and substitution gives
+\[
+             P^{-2}+\sum_{p\ne k}(1-s_p/P)_+^2/y_p^0=1/Q_* .
+\]
+For any supported leaf $y_p^0\ge(1-\theta)Q_*>c/2$, since $t_p\le1$. Consequently $Y_p\ge c/2$, and by the clipping observation $y'_p\ge y_p^0$. This proves \eqref{eq:Schur}, including when the dummy is the sole control.
+
+Otherwise choose a leaf $v$ with $y_v^0>\beta_i+C_2 d_0$, $d_0=H(d(i,v))$. Then $(C_2-1)d_0<40e_i$. Use $P=c/\sqrt{d_0}$. For $w$ the center minus a convex average of controls excluding $v$, only the center is shared with the difference to $v$. Cauchy--Schwarz in the two forms gives
+\[
+          c\le8e_i+\sqrt{d_0 A^0[w]}+\sqrt{d_0 B^0[w]} .
+\]
+First take $k$ as sole control. Then $A^0[w]\le S(u_i)$ and $B^0[w]\le S(u_i)+8e_i$. Since $e_i\le10^{-6}c$ and $c\le S(u_i)+8e_i$, we get $P\le5\sqrt{S(u_i)}$. For weights on supported leaves other than $v$, $A^0[w]\le\theta^2P^2$ and $B^0[w]\le A^0[w]+\sum t_p^2y_p^0+8e_i$. Hence
+\[
+ \frac{\sum t_p^2 y_p^0}{P^2}
+ \ge (1-8e_i/c-\theta)^2-\theta^2-8e_i/P^2>1/2 .
+\]
+If this set is nonempty, weights proportional to $1/y_p^0$ give $\sum 1/y_p^0\le2/P^2$. Each such leaf then has $Y_p\ge y_p^0\ge P^2/2>4c$ and is unclipped. The exceptional leaf, if supported, has $Y_v\ge y_v^0>c/2$ and $y'_v=\beta_i+C_2d_0<2c$. It leaves at least $C_2d_0/(2c)$ of the unit budget, more than the $(2+1/64)d_0/c$ required by the center and all other leaves. If $v$ is absent from the support, the latter cost alone is less than one. This finishes \eqref{eq:Schur}.
+
+\subsection{Reassembling the program}
+Sum the smooth outer products over the disjoint stars to get $\widetilde A$. Add all corrected diagonals to obtain $\widetilde B$, using $y'_p$ also on isolated positive sites and zero at removed centers. The block argument just given makes both matrices positive semidefinite. Each smooth column has amplitude $O(\rho)$ and increments bounded by $(8/\theta)\sqrt{S(d)}$, since $d^s$ is a metric and the cone of positive values lies within the center ball. Any two sites meet at most two columns. Hence $\widetilde A\in C\cS_S$. In a rough increment the additional term is the sum of the two diagonal corrections. It is at most $2C_1 H(d)$ for two positive sites by the nearest-neighbor cap, at most $C_2 H(d)$ for opposite signs or a positive and a zero by the center caps, and nonpositive for two nonpositive sites. The diagonal bounds follow from $H(1)=1$ and \eqref{eq:clip}. Thus $\widetilde B\in C\cS_H$. With $\tilde x_i=z_{r(i)}$ we have
+\[
+ \widetilde B-\widetilde A=\diag\tilde x+\widetilde E,\qquad
+ \widetilde E\in\cE_C .
+\]
+Indeed the diagonal discrepancies have bounded Euclidean norm, so half their absolute values provide a row witness. When $\rho=0$ the same proof uses $\widetilde A=0$. Only the error matrix absorbs site-specific corrections. The vector $\tilde x$ remains constant within each group.
+
+It remains to check the structural constraints. Write $\lambda=\Lip(F)/A$ and $q_e^0$ for the anchor calibration distances. A transformed difference has its original sign and is contracted by a factor in $[0,\lambda]$. Within a common sign, taking the larger magnitude of two proposals increases neither directed positive difference beyond the larger of the two corresponding positive differences. This follows from
+$\max(a,b)-\max(c,d)\le\max(a-c,b-d)$ and the analogous statement for minima. Between opposite signs the absolute difference is at most the sum of the two proposals' absolute differences, with direction fixed. Therefore
+\begin{align*}
+ |z_0|&\le1+\lambda,\qquad |z_r-z_q|\le(1+\lambda)d_{rq},\\
+ -q_e^0-\lambda q_e &\le z_0-z_r\le(1+\lambda)u_e+q_e^0+\lambda q_e .
+\end{align*}
+The weighted norm of $q^0+\lambda q$ is at most $1+\lambda E_K\cZ\lesssim1$ by \eqref{eq:lip}, \eqref{eq:calerr} and our threshold on $A$. Divide the structural vector, both matrices and their errors by a single sufficiently large $C_{\rm rec}\ge1+\lambda$ to satisfy every condition of \eqref{eq:plan} on the original sign face.
+
+For clarity, the constants can be selected in the following order. Fix the testing constants and $\xi$, then $C_5$ and a lower bound $\kappa_0$ in \eqref{eq:termgeom} under $M\ge U^2$ and $c\le\epsilon B/U$. Choose $\delta_*$ small and $C_M,C_Q$ large. Take $\theta$ sufficiently small for the two support and Schur arguments. Choose $C_T$ so that the local factors are absorbed and $2L_*/D_{m+1}\le\epsilon/U$, then $X_*$ to ensure all required intersegment ratios. The clipping constants can now be fixed. All bounds on deterministic corrections, and those on random corrections after raising the threshold on $A$, admit a common $C_{\rm rec}$ independent of $C_\circ$. Fix $C_\circ>2C_{\rm rec}$ and finally choose the threshold multiplier $C(C_\circ)$ large enough for the asserted correction bounds. At a maximizing coordinate in \eqref{eq:anchor}, $|z_i|\ge C_\circ F_i^*$. Feasibility after division contradicts the definition of $F_i^*$. Thus $\mathcal M\le C(1+\cZ)^4$ for all passing candidates. The root has $F_0^*\le W(S)$, so \eqref{eq:lip} and \eqref{eq:root} give \eqref{eq:goal}, including the zero candidate.
+
+\subsection{Measurability, removal of the coins and completion of the upper bound}
+For a fixed design, data vector and coin table there are finitely many sign, order, shell, rank, bin and test choices. Tested shells satisfy $b\ge n^{-1/2}$ and only occupied distance bins matter. All acceptance comparisons are Borel functions of the data. More explicitly, after splitting the choices they are affine inequalities in $(u,X)$ with data-dependent coefficients. In the terminal ordering one may raise the nonnegative keys to $2a$, comparing $\max(H_J^{2a},V^{2a}t_0)$, and $t_0=(y_v-b)_+/d$ is piecewise affine for a fixed shell. The projection weights, colorings and separating matrices are fixed for each discrete choice. Consequently existence of a passing candidate with $|u|>z$ is Borel by eliminating one variable at a time from finitely many systems of weak and strict linear inequalities. One splits by coefficient signs and compares every lower bound to every upper bound, retaining strictness when required. Thus $U_0$ is measurable. The proof-only transformations in \eqref{eq:anchor} do not enter this argument.
+
+By \eqref{eq:caltest} and Proposition~\ref{ts:prop}, $U_0$ underestimates the true $|u|$ with probability at most $\alpha/4$ over the observations and coins. Take its lower median over the finite coin table conditional on the data, denoted $\bar U_0$. If $\bar U_0<|u|$, at least half the coin mass is below $|u|$. Hence the unconditional failure probability for $\bar U_0$ is at most $\alpha/2$. At least half the mass is also at or above the median, giving
+\[
+ \E\psi_t(\bar U_0)\le 2\E\psi_t(U_0)
+       \lesssim\psi_t(N^{1-2^{-R}} W(S))
+\]
+at every enlarged representative law by \eqref{eq:goal} and the moment bound on $\cZ$. Use \eqref{eq:interval} with $\bar U_0$ and $\delta=\alpha/2$. The transfer of Section~\ref{sec:grid}, applied to the capped contribution, gives the same length bound on each original evaluation class. Dividing by Theorem~\ref{thm:benchmark} proves the upper bound of Theorem~\ref{thm:main}, together with \eqref{eq:gridcost} in the other branch.

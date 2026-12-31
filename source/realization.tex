@@ -1,0 +1,556 @@
+\section{Realizing the benchmark by bounded random trends}\label{sec:realization}
+
+\begin{proposition}\label{prop:realization}
+For each fixed design and each $(s,\rho)$ in the evaluation range,
+\[
+             \A_{s,\rho}\ \ge\ c_{D,L,a,\alpha}\,\psi_t(W(S)).
+\]
+The constant is uniform in the design, $n,K,t,s,\rho$.
+\end{proposition}
+
+A feasible pair of matrices in \eqref{eq:plan} suggests two Gaussian
+priors on the exposure trend. Their realizations need not lie in the
+prescribed balls. Even the entrywise error in the program can have
+large Frobenius norm. We first replace the two matrices by factors with
+an exactly diagonal difference of Gram matrices. The row bounds below
+will give deterministic support control. The column bounds will allow
+us to replace Gaussian coefficients by bounded ones at a cost independent
+of the number of sites.
+
+\subsection{A factorization under two increment constraints}
+
+Put $\sigma_{ij}=\rho d(i,j)^s$ and $h_{ij}=d(i,j)^a$ for distances
+between sites, so that $\sigma_{ij}\le h_{ij}$. In this section the two-index
+symbol $\sigma_{ij}$ denotes a distance. Define
+\[
+ G(v)=1+\sqrt v\quad(0\le v\le8),\qquad
+ \phi(v)=vG(|v|)\quad(|v|\le8),
+\]
+continuing $\phi$ by the tangent lines outside the displayed interval.
+It is odd and $1\le\phi'\le6$. We apply it componentwise to vectors.
+
+\begin{lemma}\label{re:factors}
+Suppose $A\in\cS_S$, $B\in\cS_H$ and
+$B-A=\diag(x)+E$, with $|E_{ij}|\le\eta_i+\eta_j$, $\eta\ge0$.
+There are real matrices $F_0,F_1$ with $n$ rows and a vector $z$ such that
+\begin{equation}\label{re:gram}
+ F_1F_1^\top-F_0F_0^\top=\diag(\phi(z)),\qquad
+ \|z-x\|_2\le C\|\eta\|_2 .
+\end{equation}
+Writing $F_{b,i\cdot}$ for row $i$ of $F_b$, we have
+\begin{equation}\label{re:rows}
+ \begin{aligned}
+ \|F_{0,i\cdot}\|_1&\le C\rho,&
+ \|F_{0,i\cdot}-F_{0,j\cdot}\|_1&\le C\sigma_{ij},\\
+ \|F_{1,i\cdot}\|_1&\le C,&
+ \|F_{1,i\cdot}-F_{1,j\cdot}\|_1&\le Ch_{ij}.
+ \end{aligned}
+\end{equation}
+Here $C$ is numerical. For every integer $p\ge2$ with $2ap>D$,
+\begin{equation}\label{re:cols}
+ \sum_{b=0}^1\sum_\ell \|F_{b,\cdot\ell}\|_2^{4p}\le C_{D,a,p}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Assume first that $\rho>0$. Adjoin a point $o$ with
+$\sigma_{io}=\rho$, $h_{io}=1$, $e_o=0$, $x_o=\eta_o=0$.
+Both extended distances are metrics by truncation and subadditivity
+of the respective powers. In calculations with $o$, a row or column
+indexed by $o$ is zero. For distinct $i,j$ the identity for $B-A$
+and the two increment constraints give
+\begin{equation}\label{re:pair}
+ -\sigma_{ij}^2-4(\eta_i+\eta_j)\le x_i+x_j
+ \le h_{ij}^2+4(\eta_i+\eta_j).
+\end{equation}
+Indeed, this follows by evaluating on $e_i-e_j$.
+
+\paragraph{Correcting the diagonal.}
+A negative site $i$ has $x_i=-b_i<0$. Denote its distance in $\sigma$
+to the nearest other nonpositive site by $u_i$. For a positive site $j$
+let $a_j$ be the $h$-distance to the nearest other nonnegative site.
+The point $o$ is available in both searches. For each search, among
+sources pointing to the same real target, order the sources by increasing
+distance, breaking ties deterministically. Keep the first edge and
+redirect every later source to the preceding source in that ordering.
+No edge to $o$ changes. The new targets $k_i$ and $m_j$ still have the
+required signs and
+\[
+       \sigma_{ik_i}\le 2u_i,\qquad h_{jm_j}\le2a_j.
+\]
+In each search every real site is a target at most twice, once as
+a retained target and once as a preceding source.
+
+Write
+\[
+ U_i=\{\ell:\sigma_{i\ell}<u_i/4\},\quad
+ P_i=U_i\setminus\{i\},\quad V_j=\{\ell:h_{j\ell}<a_j/3\}.
+\]
+The $U_i$ are pairwise disjoint, since the distance between two
+negative sites is at least the larger of their two nearest-neighbor
+distances. The same argument applies to the $V_j$.
+Every site of $P_i$ is positive. With empty maxima equal to zero, set
+\[
+ r_i=\eta_{k_i}+\max_{\ell\in U_i}\eta_\ell
+        +\max_{j\in P_i}\eta_{m_j}
+        +\max_{j\in P_i}\max_{\ell\in V_j}\eta_\ell.
+\]
+The four terms have sums of squares bounded respectively by
+$2,1,2,1$ times $\|\eta\|_2^2$, so $\sum_i r_i^2\le24\|\eta\|_2^2$.
+Set
+\[
+ \gamma_i=
+ \begin{cases}
+ b_i-16r_i,&r_i\le10^{-6}b_i,\\
+ 0,&r_i>10^{-6}b_i .
+ \end{cases}
+\]
+Call the first kind of negative site a retained center. All sites,
+including deleted centers, remain in the distance calculations. At
+every positive site put
+\[
+ y_j^0=\min(x_j,8a_j^2),\qquad
+ y_j=\min\big\{y_j^0,\ \min_{i:x_i<0}(\gamma_i+1024h_{ij}^2)\big\},
+\]
+with empty minimum $+\infty$. Define $z_i=-\gamma_i$ at negative sites,
+$z_j=y_j$ at positive sites, and $z=0$ elsewhere.
+
+We have $0\le b_i-\gamma_i\le10^6r_i$. By \eqref{re:pair},
+$x_j\le4a_j^2+4(\eta_j+\eta_{m_j})$, so the first clipping losses
+have squared sum $O(\|\eta\|_2^2)$. If $y_j<y_j^0$, any minimizing
+negative site $k$ has $1024h_{jk}^2<8a_j^2$, hence $k\in V_j$.
+Such witnesses cannot recur at different $j$. Moreover,
+\[
+ y_j^0-y_j\le x_j-\gamma_k-1024h_{jk}^2
+     \le b_k-\gamma_k+4(\eta_j+\eta_k)
+\]
+by \eqref{re:pair}. This proves the error assertion of \eqref{re:gram}.
+
+\paragraph{A joint inequality for the leaves of a center.}
+Fix a retained center $i$ and suppress its subscript in
+$b,\gamma,r,u,k$. From \eqref{re:pair} at $i,k$,
+$b\le4u^2+8r\le8u^2$, where the last inequality follows by
+$8r\le 8\cdot10^{-6}b$. For $\theta=1/256$ we will find $0<P\le5u$
+such that, with $v_j=(1-\sigma_{ij}/(\theta P))_+$ and
+$J=\{j\ne i:v_j>0\}$,
+\begin{equation}\label{re:schur}
+          \frac{1}{16P^2}+\sum_{j\in J}\frac{v_j^2}{y_j}
+                \le \frac1\gamma .
+\end{equation}
+We call $\{i\}\cup J$ a star. Its leaves belong to $P_i$, so different
+stars have disjoint supports.
+
+We first rule out interference by a different center. For any $j$
+with $\sigma_{ij}<u/16$ and $x_j\ge b/2$, the bound
+$x_j\le4a_j^2+8r$ gives $x_j\le8a_j^2$. If a negative $l\ne i$
+satisfied $x_j>\gamma_l+1024h_{jl}^2$, then $l\in V_j$,
+$\eta_l\le r$ and $\sigma_{il}\le(16/15)h_{jl}$ by the triangle
+inequality and $\sigma_{il}\ge u$. Applying \eqref{re:pair} first
+to $j,l$ and then to $i,l$ gives
+\[
+ x_j\le b_l+h_{jl}^2+8r
+ \le [1+(16/15)^2]h_{jl}^2+16r\le 3h_{jl}^2 ,
+\]
+where we absorb $16r\le32\cdot10^{-6}x_j$. This is a contradiction.
+Thus such $j$ have $y_j=\min(x_j,\gamma+1024h_{ij}^2)$.
+
+\smallskip
+\noindent\emph{Case 1.} Suppose $x_j\le\gamma+1024h_{ij}^2$
+for every $j\in P_i$. Put $d_j=\sigma_{ij}$ on $P_i\cup\{k\}$,
+$w_j=x_j$ on $P_i$ and $w_k=0$. For probability vectors
+on this finite set define
+\[
+ Q=\min_\pi\left\{\left(\sum_j\pi_jd_j\right)^2+
+                             \sum_j w_j\pi_j^2\right\}.
+\]
+For $v=e_i-\sum_j\pi_je_j$, a Gram representation and the triangle
+inequality give $A[v]\le(\sum_j\pi_jd_j)^2$.
+All coordinates used have $\eta\le r$ and $\|v\|_1\le2$, so
+$|E[v]|\le8r$. Using $B[v]\ge0$ and $x_k\le0$ gives
+$Q\ge b-8r\ge\gamma$. At a minimizer put
+$M=\sum_j\pi_jd_j>0$, $P=Q/M$. Differentiating toward each vertex
+gives $Md_j+w_j\pi_j\ge Q$ with equality if $\pi_j>0$, since the
+weighted mean of the left sides is $Q$. In particular,
+$\sqrt Q\le P\le d_k\le2u$. On $P_i$ we obtain
+\begin{equation}\label{re:simplex}
+ \pi_j=\frac{Q}{x_j}(1-d_j/P)_+,\qquad
+ \frac1{P^2}+\sum_{j\in P_i}\frac{(1-d_j/P)_+^2}{x_j}=\frac1Q.
+\end{equation}
+The identity follows by substituting into
+$\sum_j w_j\pi_j^2=Q-M^2$. Each leaf has
+$x_j\ge Q(1-\theta)> b/2$ since $\pi_j\le1$, so $y_j=x_j$ by
+the preceding interference argument. Narrowing the support from $P$
+to $\theta P$ in \eqref{re:simplex} proves \eqref{re:schur}.
+This includes the case $P_i=\varnothing$.
+
+\smallskip
+\noindent\emph{Case 2.} Choose $j_*\in P_i$ with
+$x_{j_*}>\gamma+1024h_{ij_*}^2$. Put $\delta=h_{ij_*}^2$.
+By \eqref{re:pair}, $x_{j_*}\le b+\delta+8r$, hence
+$0<\delta<24r/1023<3\cdot10^{-8}b$.
+For $\ell=e_i-e_{j_*}$, both $A[\ell]$ and $B[\ell]$ are at most
+$\delta$. Let $w=e_i-\sum_j\pi_je_j$ for a probability vector on
+$(P_i\setminus\{j_*\})\cup\{k\}$. The two contrasts share only $i$.
+Thus $\ell^\top\diag(x)w=-b$ and $|\ell^\top E w|\le8r$.
+Cauchy--Schwarz in the two Gram matrices gives
+\begin{equation}\label{re:cross}
+                 b\le8r+\sqrt{\delta A[w]}+\sqrt{\delta B[w]} .
+\end{equation}
+For $w=e_i-e_k$ we have $A[w]\le4u^2$, $B[w]\le4u^2+8r$.
+Using $b\le8u^2$ yields $P=b/\sqrt\delta\le5u$.
+The special site belongs to $J$ since
+$\sigma_{ij_*}/P\le\delta/b<\theta$. For any probability weights on
+$J\setminus\{j_*\}$ we have
+\[
+ A[w]\le\theta^2P^2,\qquad
+ B[w]\le\theta^2P^2+\sum_j\pi_j^2x_j+8r .
+\]
+Dividing \eqref{re:cross} by $b$ and squaring the remaining
+nonnegative lower bound for $\sqrt{B[w]}/P$ gives
+\[
+ \frac{\sum_j\pi_j^2x_j}{P^2}
+   \ge(1-8r/b-\theta)^2-\theta^2-8r/P^2>1/2 .
+\]
+Point masses give $x_j>P^2/2>4b$, and weights proportional to $1/x_j$
+give $\sum_{j\in J\setminus\{j_*\}}1/x_j\le2/P^2$ (also true for the
+empty set). Since $x_j-b\le h_{ij}^2+8r$, these other leaves satisfy
+$h_{ij}^2>x_j/2$ and are unaffected by clipping. The special leaf has
+$x_{j_*}>\gamma>b/2$, so $y_{j_*}=\gamma+1024\delta$.
+Consequently
+\[
+ 1-\frac{\gamma v_{j_*}^2}{y_{j_*}}
+     \ge\frac{1024\delta}{\gamma+1024\delta}
+     \ge512\delta/b .
+\]
+All other terms of \eqref{re:schur} multiplied by $\gamma$ sum to at
+most $(2+1/16)b/P^2=(2+1/16)\delta/b$. This proves the joint
+inequality in both cases.
+
+\paragraph{Reducing the energy of a large star.}
+The inequality \eqref{re:schur} alone permits a common loading with
+large squared norm. We use the same transformation $\phi$ at every
+site to reduce that norm while preserving the ordering of the
+structural coordinates. Let
+\[
+ J_+=\{j\in J:v_j>1/2,\ y_j\ge2\gamma\},\qquad
+ q=|J_+|,\qquad Y=\max_{j\in J_+}y_j .
+\]
+When $q=0$ set both $Y$ and $q/\sqrt Y$ to zero. Define
+\[
+ (P')^{-2}=P^{-2}+q/\sqrt Y,\qquad
+ v'_j=\left(1-\frac{2\sigma_{ij}}{\theta P'}\right)_+,\qquad c=32P'.
+\]
+Let $\widetilde J=\{j\in J:v'_j>0\}$. On $\{i\}\cup\widetilde J$
+take the column $d=c(1,(v'_j)_{j\in\widetilde J})^\top$ and the
+two matrices
+\[
+ A'=dd^\top,\qquad
+ B'=dd^\top+\diag\big(-\phi(\gamma),(\phi(y_j))_{j\in\widetilde J}\big).
+\]
+In the following, $A',B'$ also denote the direct sums of these
+blocks, with remaining sites assigned singletons $0,\phi(z_j)$
+respectively. All remaining $z_j$ are nonnegative.
+
+Write $\Gamma=\phi(\gamma)$, $Y_j=\phi(y_j)$. By eliminating the
+positive leaf block, $B'$ on this star is positive semidefinite if
+and only if
+\begin{equation}\label{re:newschur}
+              \frac{\Gamma}{c^2}
+               +\Gamma\sum_{j\in\widetilde J}\frac{(v'_j)^2}{Y_j}
+                  \le1 .
+\end{equation}
+Indeed the Schur complement equals
+$(c^{-2}+\sum_j (v'_j)^2/Y_j)^{-1}-\Gamma$.
+To verify this bound note that
+$v'_j\le(2v_j-1)_+\le v_j^2$. If $y_j<\gamma$,
+\eqref{re:schur} implies $v_j\le\sqrt{y_j/\gamma}$, so that
+$G(\gamma)/G(y_j)\le\sqrt{\gamma/y_j}\le1/v_j$.
+For $y_j\ge\gamma$ the ratio is at most one. Hence
+\[
+ \frac{G(\gamma)(v'_j)^2}{G(y_j)y_j}\le\frac{v_j^2}{y_j}.
+\]
+For $j\in J_+$ the right side exceeds the left by at least
+\[
+ \frac{v_j^2}{y_j}\frac{\sqrt{y_j}-\sqrt\gamma}{1+\sqrt{y_j}}
+ \ \ge\ \frac{1-1/\sqrt2}{16\sqrt{y_j}}
+ \ \ge\ \frac{1}{64\sqrt Y},
+\]
+using $y_j\le8$. Since $\gamma\le8u^2\le8$,
+\[
+ \frac{G(\gamma)}{c^2}
+ \le\frac{P^{-2}+q/\sqrt Y}{256}
+ \le\frac14\left(\frac1{16P^2}+\frac q{64\sqrt Y}\right).
+\]
+The expression in parentheses is at most $1/\gamma$ by
+\eqref{re:schur} and the preceding savings. Summing proves
+\eqref{re:newschur} and $\Gamma/c^2\le1/4$.
+
+\paragraph{Bounds on the column norms.}
+For any set of sites $V$ let $a_j(V)$ be the distance in $h$ to the
+nearest other site of $V$ or to $o$. For $0<r\le1$ the points with
+$a_j(V)\ge r$ are separated by at least $r^{1/a}$ in Euclidean distance.
+Disjoint balls of half that radius fit in an enlarged unit cube, so
+their number is at most $C_Dr^{-D/a}$. Summing over
+$2^{-l-1}<a_j(V)\le2^{-l}$ gives
+\begin{equation}\label{re:pack}
+         \sup_V\sum_{j\in V}a_j(V)^{2p}\le C_{D,a,p}
+                    \quad(2ap>D).
+\end{equation}
+Every surviving leaf has $v_j>1/2$. Each with $y_j<2\gamma$ consumes
+more than $1/(8\gamma)$ in \eqref{re:schur}, so there are at most
+seven such leaves. The trace of the rank-one block of $A'$ is at most
+\[
+ (8+q)c^2\le C(P^2+\sqrt Y)
+ \le C'\left(u_i^2+\max_{j\in J_+} a_j\right).
+\]
+Here $q(P')^2\le\sqrt Y$ and $y_j\le8a_j^2$.
+Apply \eqref{re:pack} to all nonpositive sites for $u_i$
+(using $\sigma\le h$), and to all nonnegative sites for $a_j$.
+The sets of leaves are disjoint. Thus
+$\tr((A')^{2p})+\sum_{j:x_j>0}Y_j^{2p}\le C_{D,a,p}$.
+The same bound holds for $\tr((B')^{2p})$ by eigenvalue monotonicity
+and the Schatten $2p$-norm triangle inequality, since $B'$ is bounded
+above in the semidefinite order by $A'$ plus the positive diagonal.
+For any factor $F$,
+\[
+ \sum_\ell\|F_{\cdot\ell}\|_2^{4p}
+ \le \tr\big((F^\top F)^{2p}\big)=\tr\big((FF^\top)^{2p}\big)
+\]
+by applying convexity to each diagonal entry in an eigenbasis.
+This gives \eqref{re:cols} for any factors of our two matrices.
+
+\paragraph{Choosing factors with small row sums.}
+Use the common columns $d$, extended by zero, for $F_0$.
+Each column is the function $32P'(1-2\sigma_{ij}/(\theta P'))_+$
+of site $j$, with maximum $32P'\le160\rho$. It is
+$64/\theta$-Lipschitz in $\sigma$. Any two rows together use at
+most two columns, which proves the first line of \eqref{re:rows}.
+The diagonal of $B'$ is bounded by a constant. Its squared
+increment on two distinct sites $j,l$ differs from that of $A'$ by
+$\phi(z_j)+\phi(z_l)$. Here signs refer to $x$, so a deleted center remains classified as negative. For two nonnegative sites the added term is
+$O(h_{jl}^2)$ by $y_j\le8a_j^2$ and the analogous bound at $l$.
+For opposite signs its positive part is at most
+$6(y_j-\gamma_l)_+\le6\cdot1024 h_{jl}^2$ if $j$ is positive.
+At two nonpositive sites it is nonpositive. This proves the second
+line of \eqref{re:rows} with Euclidean norms in place of row sums.
+
+To obtain the stated row sums, factor $B'$ one star at a time with
+disjoint column sets. Use a first column equal to $\sqrt{c^2-\Gamma}$
+at the center and $c^2v'_j/\sqrt{c^2-\Gamma}$ at leaf $j$.
+Subtracting its outer product leaves zero at the center and a leaf
+block
+\[
+ D_Y^{1/2}(I-ww^\top)D_Y^{1/2},\qquad
+ D_Y=\diag(Y_j),\qquad
+ w_j=\left(\frac{\Gamma c^2}{c^2-\Gamma}\right)^{1/2}
+                \frac{v'_j}{\sqrt{Y_j}}.
+\]
+By \eqref{re:newschur}, $\|w\|_2\le1$. Append a dummy coordinate
+$\sqrt{1-\|w\|_2^2}$ to obtain a unit vector $\bar w$.
+
+We give the row bound for a weighted tree basis of Soules type
+\cite{Soules}. Use $\bar w$ as first basis vector. Split its positive
+masses $\bar w_j^2$ recursively down to singletons. At a node of mass
+$m$ with at least two elements, separate a singleton of mass at least
+$m/3$ if one exists, choosing the largest. Otherwise accumulate masses
+until their sum first reaches $m/3$. Every nonsingleton child has
+mass at most $2m/3$. For child masses $l,r$, place a column on this
+node with entries
+\[
+    \bar w_j\sqrt{r/(lm)}\ \text{on the left},\qquad
+   -\bar w_j\sqrt{l/(rm)}\ \text{on the right}
+\]
+and zeros elsewhere. Each column has unit norm and is orthogonal to
+$\bar w$ restricted to its node, which also proves orthogonality to
+all ancestor columns. Disjoint nodes have disjoint supports. Add a
+coordinate vector for each zero mass. Counting columns gives an
+orthonormal basis. In a fixed positive row, the entry at a split
+with child mass $m'$ containing that row has absolute value at most
+$\sqrt{\bar w_j^2/m'}$. The singleton contributes at most one, and
+the remaining bounds along the ancestor path sum geometrically.
+If $\bar w_j^2>2/3$, the point splits off at the root, giving an
+absolute sum outside the first column equal to
+$\sqrt{1-\bar w_j^2}$, also valid for a unit mass. Otherwise the
+uniform bound just proved is at most $C\sqrt{1-\bar w_j^2}$.
+
+Remove the first basis column and the dummy row, then multiply the
+remaining rows by $\sqrt{Y_j}$. This factors the residual block.
+The tail of each leaf row has $\ell^1$ norm bounded by $C$ times
+its Euclidean norm, so the same holds for each full row and each
+center-to-leaf difference. Between leaves in one star the first
+coordinate difference is bounded by the Euclidean difference, and
+the two tails together have $\ell^1$ norm at most
+$C(\sqrt{Y_j}+\sqrt{Y_l})\le C'h_{jl}$. On singleton blocks use a
+single square root. Between blocks, the Euclidean difference bounds
+both row norms separately by disjoint supports. This proves
+\eqref{re:rows}. The Gram identity follows from the construction.
+
+Finally, for $\rho=0$, $A=0$ and the same feasible matrices work for
+every positive radius decreasing to zero. Each factor above uses at
+most $2n$ columns, so padding with zeros and taking a convergent
+subsequence for fixed $n$ yields all the assertions, with $F_0=0$.
+\end{proof}
+
+\subsection{Replacing Gaussian coefficients}
+
+Bounded moment matching has a long history in variance estimation
+\cite{Wang08}. We use it after the geometric construction to obtain a
+dimension-independent error bound.
+
+\begin{lemma}\label{re:replace}
+Let $\xi\sim N(0,V)$ with $V\succeq vI$, $v>0$, and let
+$G_\ell$ be independent standard normals. Let $Z_\ell$ be independent
+variables matching the standard normal moments through order $h-1$,
+with $\sup_\ell\E |Z_\ell|^h\le M$ for an integer $h\ge2$.
+Take all coefficients independent of $\xi$. For any finite collection
+of vectors $b_\ell$, the total variation distance between the laws of
+\[
+              \xi+\sum_\ell b_\ell Z_\ell
+       \qquad\text{and}\qquad
+              \xi+\sum_\ell b_\ell G_\ell
+\]
+is at most $C_{h,M}v^{-h/2}\sum_\ell\|b_\ell\|_2^h$.
+For $h=2m$ a matching distribution exists on at most $m$ points
+of $[-2\sqrt m,2\sqrt m]$.
+\end{lemma}
+
+\begin{proof}
+Replace one coefficient at a time. For a single replacement all
+other summands give a common convolution. Whiten the Gaussian noise
+and rotate $V^{-1/2}b_\ell$ onto the first axis. The other coordinates
+then give a common product factor. For the standard normal density
+$\varphi$, Taylor expansion of $\varphi(\cdot-y)$ through degree $h-1$
+in $y$ leaves an $L^1$ remainder at most
+$|y|^h\|\varphi^{(h)}\|_1/h!$. The derivative has norm at most
+$\sqrt{h!}$ by the Hermite identity
+$\varphi^{(h)}=(-1)^h\mathrm{He}_h\varphi$ and
+$\E\mathrm{He}_h(G)^2=h!$, the latter following by integration by
+parts. The polynomials cancel after taking expectations with
+$y=\|V^{-1/2}b_\ell\|_2 Z_\ell$ and the corresponding normal shift.
+Summing the remainders proves the claim.
+
+For existence, take the spectral measure at the first coordinate
+of the symmetric $m\times m$ tridiagonal matrix with zero diagonal
+and successive off-diagonals $\sqrt j$, $1\le j<m$. Its largest
+absolute row sum is at most $2\sqrt m$. The normalized Hermite
+recursion for multiplication by $x$ on
+$\mathrm{He}_j(x)/\sqrt{j!}$ has coefficients $\sqrt{j+1}$ and
+$\sqrt j$ toward degrees $j+1$ and $j-1$. Thus the standard normal
+moment of order $k$ equals the sum of weights of length-$k$ walks
+from degree zero back to zero in that recursion. No walk of length
+$k<2m$ can reach degree $m$ and return. The truncated matrix therefore
+gives exactly these moments.
+\end{proof}
+
+\subsection{Two mixtures in the original experiment}
+
+\begin{proof}[Proof of Proposition~\ref{prop:realization}]
+Choose an optimizer in \eqref{eq:plan}. Indeed, the diagonal constraints
+give $|X_r|\le3$ for every nonempty group, and all feasible variables
+can be restricted to compact sets. Also $|u|=W(S)\ge n^{-1/2}$ by
+taking $u=X_r=n^{-1/2}$, $A=B=0$ and $E=-\diag(x)$.
+Fix an integer $p\ge2$ with $2ap>D$ and use
+Lemma~\ref{re:factors}. For a small constant $c>0$ to be fixed, set
+\[
+ \lambda=c\min(1,t/|u|),\quad u'=\lambda\phi(u),\qquad
+ X'_r=\lambda\phi(X_r),\quad w_r=u'-X'_r .
+\]
+On side zero take the fixed structural parameters of $\B_{s,\rho}$.
+On side one take
+\[
+ \tau'=T-u',\qquad \beta'=\frac T{T-u'},\qquad
+ (\sigma')^2=1-\beta'u',\qquad T=3t/2 .
+\]
+Put $g=0$ on both sides. For every instrument in group $r$ take
+diagonal measurement-error variance $1+w_r$ on side one. For every
+pair $j<l$, including pairs that are never observed together, take
+the off-diagonal entry $\pi_{r,jl}$ to be the projection of $w_r$
+onto $[0,u_{r,jl}]$.
+
+For $c\le1/(48L)$, $|u'|\le6ct\le t/8$. Hence
+$\tau'\in[11t/8,13t/8]$, $0<\beta'\le12/11$ and
+$|(\sigma')^2-1|\le(12/11)t/8$. The absolute row sums of the
+measurement covariance perturbation are at most $L|w_r|\le24Lc\le1/2$.
+The drift bounds hold since
+$|w_r-w_q|\le6\lambda |X_r-X_q|$. The map $\phi$ is increasing, so
+$w_r$ has the sign of $u-X_r$ and $|w_r|\le6\lambda|u-X_r|$.
+For $\delta_e=\pi_{r,jl}-w_r$ this implies
+\begin{equation}\label{re:cal}
+ |\delta_e|\le6\lambda\dist(u-X_r,[0,u_e]),\qquad
+ \sum_e m_e\delta_e^2\le36\lambda^2 .
+\end{equation}
+Indeed, write $w_r=\nu(u-X_r)$ with $0\le\nu\le6\lambda\le1$.
+If $b_e$ is the projection of $u-X_r$ onto $[0,u_e]$, then
+$\nu b_e\in[0,u_e]$ and $|w_r-\nu b_e|=\nu|u-X_r-b_e|$.
+
+First consider ideal normal trends with site values
+$\sqrt\lambda F_b G$ on side $b=0,1$ for independent standard normal
+coordinates in $G$, independent of all noise variables. The marginal
+observation laws are centered Gaussian. The outcome blocks and their
+cross-covariances agree since
+$\beta'\tau'=T$ and $(\sigma')^2+(\beta')^2\tau'=1+T$.
+The Gaussian trend covariance difference vanishes between sites by
+\eqref{re:gram}. At site $i$ the difference of the instrument blocks
+(side one minus side zero) is
+\[
+ \lambda\{\phi(z_i)-\phi(x_i)\}\mathbf 1\mathbf 1^\top +D_i ,
+\]
+where $\mathbf 1$ has length $|J_i|$ and $D_i$ has zero diagonal
+and off-diagonal entries $\delta_{(r(i),j,l)}$ for the observed
+pairs. Indeed the common variance change is $-u'+w_{r(i)}=-X'_{r(i)}$
+before adding the trend change and the projection residuals.
+The full difference $\Delta$ therefore satisfies
+\[
+ \|\Delta\|_F^2
+ \le 2L^2\lambda^2\|\phi(z)-\phi(x)\|_2^2
+             +4\sum_e m_e\delta_e^2\ \lesssim_L\ \lambda^2 .
+\]
+Both observation covariance matrices dominate $I/2$ by the independent
+errors. Whitening by the side-zero covariance thus gives a perturbation
+of Frobenius norm at most $2\|\Delta\|_F$. Decrease $c$ to make
+this at most $1/2$. For its eigenvalues $\nu_j$, the Gaussian relative
+entropy is $\frac12\sum_j[\nu_j-\log(1+\nu_j)]\lesssim_L\lambda^2$.
+Pinsker's inequality gives total variation $O_L(\lambda)$.
+
+On each side now replace the normal coefficients by independent
+copies of the bounded quadrature variable of Lemma~\ref{re:replace}
+with $m=2p$. The instrument readings repeat each site mean at most
+$L$ times and the outcome receives no trend loading. Thus a column
+after replication and scaling has Euclidean norm at most
+$\sqrt{\lambda L}\|F_{b,\cdot\ell}\|_2$. The base noise still
+dominates $I/2$. Equation \eqref{re:cols} and
+Lemma~\ref{re:replace} bound the change in total variation on each
+side by $C_{D,a,p}(2L\lambda)^{2p}$.
+
+All trend draws are now admissible after decreasing $c$ by a fixed
+factor. Indeed \eqref{re:rows} and bounded support give, for the
+site vector $f$, the inequalities
+\[
+ |f_i|\le R_0/2,\qquad |f_i-f_j|\le R_0 d(i,j)^\zeta ,
+\]
+where $(R_0,\zeta)=(\rho,s)$ on side zero and $(1,a)$ on side one.
+For $R_0>0$ extend by
+$\min_i\{f_i+R_0\|x-p_i\|_2^\zeta\}$ at a location $x$ and clip to
+$[-R_0/2,R_0/2]$. The triangle inequality for the powered distance
+shows that this agrees at the sites and retains the required
+H\"older bound. On side zero the result is also in $H^a$, by
+$s\ge a$ at distances at most one and the range bound elsewhere.
+If $R_0=0$ use the zero function.
+
+Let $P_0,P_1$ be the resulting observation mixtures. Choose $c$ small
+enough, depending only on $D,L,a,\alpha$, that their total variation
+is at most $(1-2\alpha)/2$. For any honest interval the probability
+under $P_0$ of covering both $1$ and $\beta'$ is at least
+$1-2\alpha-\TV(P_0,P_1)\ge(1-2\alpha)/2$, by integrating coverage
+over both priors and transferring the second event. This argument
+also permits independent randomization of the procedure, since
+adjoining a common independent variable preserves total variation.
+Finally,
+\[
+ |\beta'-1|=\frac{|u'|}{T-u'}
+       \ge\frac{8c}{13}\min(1,|u|/t).
+\]
+The supremum of the expected length over $\B_{s,\rho}$ bounds its
+$P_0$ average from above. Taking the infimum over honest intervals
+proves the proposition.
+\end{proof}

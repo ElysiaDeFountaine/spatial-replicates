@@ -1,0 +1,138 @@
+\section{The benchmark for a fixed design}\label{sec:benchmark}
+
+\subsection{A second-moment program}
+Use the distance $d(i,j)=1\wedge\|p_i-p_j\|_2$. A dummy point at distance one from all sites has value zero. Write $e_i$ for a coordinate vector and take the dummy vector to be zero. Set
+\[
+ H(l)=l^{2a},\quad S(l)=\rho^2 l^{2s},\qquad
+ A[v]=v^\top A v,\quad \langle A,B\rangle=\tr(A^\top B).
+\]
+For $J=H,S$ define the compact convex sets
+\[
+ \begin{aligned}
+ \cS_J&=\{A\succeq0:A_{ii}\le J(1),\
+ A[e_i-e_j]\le J(d(i,j))\},\\
+ \cE_b&=\{E=E^\top: |E_{ij}|\le\eta_i+\eta_j,\
+ \eta\ge0,\ \|\eta\|_2\le b\},
+\end{aligned}
+\]
+where the last condition is existential in $\eta$. Denote their support functions for $\cS_J$ by $\sigma_J(M)=\max_{A\in\cS_J}\langle M,A\rangle$.
+Let $e=(r,j,l)$ index an instrument pair $j<l$ in group $r$,
+$\mathcal D_e=\{i:r(i)=r,\ j,l\in J_i\}$, $m_e=|\mathcal D_e|$ and $u_e=u_{r,jl}$. Only pairs with $m_e>0$ enter sums. For $X=(X_1,\ldots,X_K)$ set $x_i=X_{r(i)}$. Define $W(S)$ as the maximum of $|u|$ subject to
+\begin{equation}\label{eq:plan}
+\begin{gathered}
+ |u|\le1,\qquad |X_r-X_q|\le d_{rq},\qquad
+ \sum_e m_e\,\dist(u-X_r,[0,u_e])^2\le1,\\
+ B_0-A_0=\diag x+E,\qquad B_0\in\cS_H,\quad
+ A_0\in\cS_S,\quad E\in\cE_1 .
+\end{gathered}
+\end{equation}
+All constraints are closed and convex. Each label is present, so the diagonal equations give $|X_r|\le3$ and the maximum exists. With $u=X_r=n^{-1/2}$, the diagonal can be paid for by $E=-\diag x$ alone. Thus $n^{-1/2}\le W(S)\le1$. Empty sums are zero. Write $\psi_t(w)=1\wedge(w/t)$.
+
+\begin{theorem}\label{thm:benchmark}
+Uniformly over the designs, sample sizes, signal scales and evaluation indices of Theorem~\ref{thm:main},
+\[
+                   \A_{s,\rho}\asymp_{D,L,a,\alpha}\psi_t(W(S)).
+\]
+\end{theorem}
+
+The variables of the program have a statistical interpretation. For an actual parameter let
+\begin{equation}\label{eq:shifts}
+ u=T-\tau,\qquad X_r=V_*-\tau-\omega_r,\qquad
+ u-X_r=\omega_r-1.
+\end{equation}
+The primary variance is $V_*-x_i$. Since every site has a primary reading,
+\begin{equation}\label{eq:pairs}
+ R_e=m_e^{-1}\sum_{i\in\mathcal D_e}(W_{i1}^2-W_{ij}W_{il}),\qquad
+ \E(R_e-1)=u-X_r-(\Sigma_r)_{jl}.
+\end{equation}
+This identity motivates the calibration constraint in \eqref{eq:plan}. The matrix constraint compares changes in primary variance with the second moments that two different random trends can supply. A general entrywise error in $\cE_1$ need not be small in Frobenius norm. Its role in the lower bound therefore requires a separate construction in Section~\ref{sec:realization}.
+
+\subsection{A reduction to an upper confidence bound on the signal displacement}
+Let $h_i$ be the distance to the nearest other site, and $h_{(k)}$ the ordered values. Put
+\[
+ G=1\wedge\min_{1\le k\le n}\{H(h_{(k)})+k^{-1/2}\}.
+\]
+We claim $G\le8W(S)$. Take $u=X_r=G/8$, set $A_0=0$ and put a diagonal entry $G/8$ in $B_0$ only at sites with $H(h_i)\ge G/2$. Every pair with at least one such site satisfies its increment bound. There are at most $4/G^2$ remaining sites by the definition of $G$. There take $\eta_i=G/16$, with zero elsewhere. This proves feasibility.
+
+There is a statistic $\widehat b$ with
+\begin{equation}\label{eq:numerator}
+  \sup_{\theta\in\Theta}\E_\theta(\widehat b-\beta\tau)^2\lesssim G^2 .
+\end{equation}
+Use zero when $G=1$. Otherwise take a minimizing $k$ and join each of the first $k$ sites to a nearest neighbor. The edges have length less than one. Incoming directions at a common neighbor have angles at least $60^\circ$ by the cosine rule. Packing unit directions bounds the indegree by a constant depending only on $D$. Greedily keeping one edge and deleting all intersecting edges therefore leaves at least $c_D k$ disjoint pairs, counting a possible reciprocal pair only once. Average $(Z_i-Z_j)(Y_i-Y_j)/2$ over them. The bias of each term is $(f_i-f_j)(g_i-g_j)/2$ and its variance is bounded by the uniform fourth moments. This proves \eqref{eq:numerator}.
+
+If $U_0\ge0$ is an upper bound on $|u|$ except with probability $\delta$, use
+\begin{equation}\label{eq:interval}
+ I=[1-r_0,1+r_0]\cap[-2,2],\qquad
+ r_0=\frac{|\widehat b-T|+C_\delta G+2U_0}{T}.
+\end{equation}
+By $T(\beta-1)=\beta\tau-T+\beta u$ and Chebyshev's inequality the noncoverage probability is at most $2\delta$ for a sufficiently large $C_\delta$. At evaluation $\beta\tau=T$. The contribution to expected length from the first two terms, capped at 4, is $O_\delta(\psi_t(G))$. It suffices to control $\E[1\wedge(U_0/t)]$ for the last term.
+
+\subsection{Quadratic certificates at adjustable confidence}
+For symmetric $M$ let $h(M)=\|(\sum_j|M_{ij}|)_i\|_2$. The support of $\cE_b$ is $2b h(M)$ by matching the signs of its entries and maximizing over $\eta$. The calibration set in the product coordinates $(u-X_r)_e$ is the Minkowski sum of a box and a weighted Euclidean ball.
+
+Let $w=W(S)$. For either $\nu=\pm1$ there are $b_0,\lambda,\mu$ and symmetric $M$ such that, on the subspace respecting all zero drift equalities,
+\begin{align}
+ \nu u&=b_0u+\sum_e\lambda_e(u-X_r)+
+     \sum_{r<q}\mu_{rq}(X_r-X_q)+\langle M,\diag x\rangle ,
+      \label{eq:dual}\\
+ |b_0|&+\sum_e(\lambda_e)_+u_e+
+  \Big(\sum_e\lambda_e^2/m_e\Big)^{1/2}+\sum_{r<q}|\mu_{rq}|d_{rq}
+   \notag\\[-2pt]
+ &\hspace{35mm}+\sigma_H(M)+\sigma_S(-M)+2h(M)\le 2w .
+ \label{eq:cost}
+\end{align}
+In these sums retain only positive finite drift bounds. To see this, map the structural subspace linearly to the four coordinates
+$u,(u-X_r)_e,(X_r-X_q)_{rq},\diag x$. Form the product of $[-1,1]$, the calibration set, the drift intervals and $\cS_H-\cS_S+\cE_1$. Each factor contains a neighborhood of zero in its coordinate space. On the image, $\nu u$ is bounded above by $w$ times the gauge of this product, by positive homogeneity. Hahn--Banach extends the functional with the same domination, without any symmetry assumption on the gauge. Computing the four support functions gives \eqref{eq:dual}--\eqref{eq:cost}, even with $w$ on the right.
+
+The statistic
+\begin{align*}
+ D_\nu={}& |b_0|+\sum_{r<q}|\mu_{rq}|d_{rq}+\sum_e(\lambda_e)_+u_e\\
+ &+\sum_e\lambda_e(R_e-1)+V_*\tr M-Z^\top MZ+4\sigma_H(M)
+\end{align*}
+has expectation at least $\nu u$ throughout $\Theta$ by \eqref{eq:pairs}, \eqref{eq:dual} and $ff^\top\in4\cS_H$, where we identify the trend with its vector of site values. The factor four covers distances capped at one. At the reference covariance and any mean with $ff^\top\in64\cS_S$, the expectation is at most $Cw$ by \eqref{eq:cost}.
+
+Write $D_\nu=c_0+Y_W^\top C Y_W$ for the stacked instrument readings $Y_W$. The term involving $M$ costs $h(M)$ in row norm. At a single site there are at most $\binom L2$ pair contributions, each with entries bounded by $|\lambda_e|/m_e$. Cauchy--Schwarz within sites and summation over sites give
+\[
+ h(C)\le h(M)+C_L\Big(\sum_e\lambda_e^2/m_e\Big)^{1/2}\lesssim w .
+\]
+For $B\ge1$, set to zero all rows with absolute sum $r_i>w/B$ and the corresponding columns, obtaining $C'$. Then
+\[
+ \sum_{ij}|C_{ij}-C'_{ij}|\le 2\sum_{r_i>w/B}r_i
+ \le 2B h(C)^2/w\lesssim Bw,\quad
+ \|C'\|_{\rm op}\le w/B,\quad h(C')\lesssim w .
+\]
+The change of expectation has magnitude at most $C_1Bw$ by bounded second moments. No independence between the pair averages is assumed.
+
+For later use, if a Gaussian vector $Y$ has bounded mean in supremum norm and bounded covariance in operator norm, and $\|C'\|_{\rm op}\lesssim w/B$, $h(C')\lesssim w$, then for $Q=Y^\top C'Y$,
+\begin{equation}\label{eq:quad}
+ \log\E\exp(z(Q-\E Q))\le C z^2 w^2,\qquad |z|\le cB/w.
+\end{equation}
+Indeed, with $Y=\mu+\Omega^{1/2}\zeta$ and standard Gaussian $\zeta$, diagonalization gives a sum of independent $d_j(\zeta_j^2-1)+a_j\zeta_j$. We have $\max|d_j|\lesssim w/B$ and $\sum(d_j^2+a_j^2)\lesssim w^2$ since $\|C'\|_F\le h(C')$ and $\|C'\mu\|_2\le h(C')\|\mu\|_\infty$. Each log moment generating function is
+$-zd_j-\frac12\log(1-2zd_j)+z^2a_j^2/[2(1-2zd_j)]$.
+For $|zd_j|\le1/4$ this is at most $Cz^2(d_j^2+a_j^2)$. Here the covariance condition follows from independence across sites and fixed $L$.
+
+Taking $z=-cB/w$ and compensating the change in expectation, we obtain for sufficiently large fixed $C_2$,
+\[
+ U_\nu=c_0+Y_W^\top C'Y_W+(C_1+C_2)Bw,\qquad
+ \Prb_\theta(U_\nu<\nu u)\le e^{-B^2}.
+\]
+At the enlarged evaluation laws $\E(U_\nu)_+\lesssim Bw$, by the mean bound and the standard deviation bound $O(w)$. The maximum of the two statistics and zero, denoted $U(S,B)$, underestimates $|u|$ with probability at most $2e^{-B^2}$. Taking $B=\sqrt{1+\log(4/\alpha)}$, $\delta=\alpha/2$ and $U_0=U(S,B)$ in \eqref{eq:interval} proves the upper half of Theorem~\ref{thm:benchmark}.
+
+\subsection{A finite grid and its transfer to arbitrary trends}\label{sec:grid}
+Use the grid $\mathcal G_n=\mathcal G_s\times\mathcal G_\rho$ with
+\begin{equation}\label{eq:grid}
+\begin{aligned}
+ \mathcal G_s&=\{a+j a/\log(en):j=0,1,\ldots,\ a+j a/\log(en)\le1\}\cup\{1\},\\
+ \mathcal G_\rho&=\{0,1/n\}\cup\{2^{-j}:j=0,1,\ldots,\ 2^{-j}\ge1/n\}.
+\end{aligned}
+\end{equation} Denote the size of the product by $J\lesssim_a\log^2(en)$. At $\rho\ge1/n$, round the radius down and the exponent up to $(s_*,\rho_*)$. Then $\rho/2\le\rho_*\le\rho$, $W(S_*)\le W(S)$. For $d\ge n^{-1/a}$, $d^s/d^{s_*}\le e$. At distance capped at one use the amplitude bound $2\rho$. For $d<n^{-1/a}$ the true increment is at most $1/n$. Hence
+\[
+ f_i^*=\min_j\{f_j+8\rho_* d(i,j)^{s_*}\}
+\]
+satisfies $0\le f_i-f_i^*\le1/n$, $|f_i^*|\le\rho$, and its increments are bounded by $8\rho_*d^{s_*}$ by the triangle inequality. When $\rho<1/n$, use $f^*=0$, $\rho_*=0$. Thus $f^*(f^*)^\top\in64\cS_{S_*}$. The full data laws with the two trends at the reference structure have KL divergence $O_L(1/n)$ since the squared mean change is at most $L/n$ and the noise covariance is bounded below by the identity. By Pinsker's inequality, expectations of functions in $[0,1]$ differ by $O_L(n^{-1/2})$, also after adjoining independent coins. We need this transfer only for the capped $U_0$ contribution to length.
+
+Now use $U_0=\min_{\mathcal G_n}U(S,\sqrt{1+\log(4J/\alpha)})$. A union bound proves coverage as above. At any evaluation class we compare to its rounded representative, then transfer. Since $W(S)\ge n^{-1/2}$ and $\sqrt{1+\log(4J/\alpha)}\lesssim N$, the resulting honest interval satisfies
+\begin{equation}\label{eq:gridcost}
+ \sup_{\theta\in\B_{s,\rho}}\E_\theta|I|\lesssim\psi_t(NW(S)).
+\end{equation}
+This proves the desired upper bound whenever $2^{-R}\log N$ is bounded by a fixed constant, once the following lower half of Theorem~\ref{thm:benchmark} is established.

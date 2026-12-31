@@ -1,0 +1,595 @@
+\section{A layered design for the lower bound}\label{sec:lower}
+
+Assume $L\ge 2$, $0<a<\min(1,D/4)$ and fixed $0<t\le 1/2$.
+We prove the lower bound of Theorem~\ref{thm:main}. For each $n,K$ we
+choose one design and a finite list of evaluation classes on that design.
+A procedure informed of the class can exploit a different set of close
+pairs for each class. A single honest procedure faces a mixture over
+these sets that looks like a common alternative with a different slope.
+We first bound the class-specific denominators from above. Only the upper
+bound in Theorem~\ref{thm:benchmark} is needed for this step.
+
+\subsection{Scales and evaluation classes}
+
+Write $R=\lfloor(K-1)/2\rfloor$ and take
+\begin{equation}\label{lo:depth}
+ r_*=\lceil\log_2(1+\log\Lambda_n)\rceil,\qquad
+ r=\min(R,r_*),\qquad K_0=2r+1 .
+\end{equation}
+When $r=0$, the lower bound $1$ follows directly from the definition
+of the ratio and positivity of the denominators. Suppose $r\ge 1$.
+We first construct $K_0$ groups and at the end refine them into $K$
+nonempty groups. All limits and implicit constants in the construction
+are uniform over $1\le r\le r_*$. Choose constants
+\[
+ \begin{gathered}
+ \frac{2}{D}<c<H_0<\frac{1}{2a},\qquad
+ a<s_0<\min\{1,1/(2H_0)\},\\
+ 0<100\nu<\min\{1,Dc-2,1-2s_0H_0,2a(H_0-c),1-s_0\}.
+ \end{gathered}
+\]
+The first interval is nonempty by $4a<D$, and $a<1$ ensures the
+second is nonempty. The constants depend only on $D,a$.
+Put
+\begin{align*}
+ N_0&=n^{1/(2+3\nu)}, &m&=\lfloor(\log N_0)^{1/4}\rfloor,\\
+ \nu_\ell&=\nu 3^{\ell-r}, & y_\ell&=N_0^{-1+\nu_\ell}
+ \qquad (1\le\ell\le r+1).
+\end{align*}
+The last scale has $\nu_{r+1}=3\nu$. There will be $r$ layers,
+each subdivided into $m$ columns indexed by $k$. For $1\le k\le m$ let
+\begin{align*}
+ \xi&=\frac{\nu_1}{100(1+H_0)},&
+ z_k&=\frac{\xi k}{m},&
+ H_k&=H_0+z_k,\\
+ \Delta_k&=2s_0z_k+z_k^2,&
+ h_k&=N_0^{-H_k},&
+ d_k&=N_0^{-1-\Delta_k}.
+\end{align*}
+Here $h_k$ is the separation in a close pair and $d_k$ is a variance
+scale. In particular $0<\Delta_k\le 3\xi\le 0.03\nu_1$.
+For evaluation class $j$ take
+\[
+ s_j=s_0+z_j,\quad \epsilon_m=\frac{\xi^2}{2m^2},\quad
+ b_j=1+\Delta_j-2s_jH_j+\epsilon_m,\quad
+ \rho_j^2=N_0^{-b_j},\quad S_j(h)=\rho_j^2 h^{2s_j}.
+\]
+Indeed $a<s_j<1$ and $b_j=1-2s_0H_0-2H_0 z_j-z_j^2+\epsilon_m>0$.
+Expanding the exponent gives the separation identity
+\begin{equation}\label{lo:tangency}
+ \frac{S_j(h_k)}{d_k}=N_0^{(z_k-z_j)^2-\epsilon_m}
+ \begin{cases}
+  =M_n^{-1} & (k=j),\\
+  \ge M_n & (k\ne j),
+ \end{cases}
+ \qquad M_n=N_0^{\epsilon_m}.
+\end{equation}
+Thus each class imposes a particularly tight increment bound in its
+own column. The shrinking range of $z_k$ still suffices. In fact
+$2^r\le 2(1+\log\Lambda_n)$ gives
+\begin{equation}\label{lo:margins}
+ \nu_1\gtrsim (1+\log\Lambda_n)^{-\log_2 3},
+ \qquad
+ \log M_n\gtrsim \nu_1^2\sqrt{\log N_0},
+ \qquad
+ 2^{-r}\log m\longrightarrow\infty .
+\end{equation}
+In particular both $\log M_n$ and $\nu_1\log N_0$, divided by
+$\log\log n$, tend to infinity. This quantitative fact will allow
+simultaneous control of all pairwise increments.
+
+\subsection{Placement of the sites}
+
+Use the labels $A_1,B_1,\ldots,A_r,B_r,A_{r+1}$. Every site in $A_1$
+observes instruments 1 and 2. All other sites use only instrument 1.
+Set the upper bounds on off-diagonal instrument error covariances to
+zero and impose no drift restrictions between distinct labels.
+We specify blocks in local coordinates along the first spatial axis.
+
+\paragraph{Main blocks.}
+For $1\le\ell\le r$, $1\le k\le m$ take
+\begin{equation}\label{lo:counts}
+ \begin{aligned}
+ w_\ell&=2^{-\ell},&
+ P_{\ell k}&=y_\ell^2/d_k=N_0^{-1+2\nu_\ell+\Delta_k},\\
+ q_{\ell k}&=\left\lfloor y_{\ell+1}/P_{\ell k}\right\rfloor,&
+ n_{\ell k}&=\left\lfloor\frac{w_\ell\log m}{1024\,d_k^2}\right\rfloor .
+ \end{aligned}
+\end{equation}
+Place $n_{\ell k}$ copies of a block with a $B_\ell$ site at $0$, an
+$A_\ell$ site at $h_k$ and $q_{\ell k}$ sites of label $A_{\ell+1}$
+equally spaced on $[N_0^{-H_0+\xi},2N_0^{-H_0+\xi}]$.
+We call the last sites the tail of the block. Figure~\ref{fig:layers} illustrates how successive layers share a label.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=.85cm,font=\small]
+\definecolor{rust}{HTML}{9B4126}
+\foreach \yy/\ll/\nn in {1.8/1/2,0/2/3}{
+ \node[anchor=east,text=ink] at (0,\yy) {Layer $\ll$};
+ \draw[ink!50] (.55,\yy)--(10.9,\yy);
+ \draw[ink!60,thin,<->] (.9,\yy-.42)--(2.45,\yy-.42) node[midway,below] {$h_k$};
+ \fill[rust] (.9,\yy) circle(2.7pt) node[above=2.7pt] {$B_{\ll}$};
+ \fill[accent] (2.45,\yy) circle(2.7pt) node[above=2.7pt] {$A_{\ll}$};
+ \foreach \x in {6.05,6.85,7.65,9.6,10.4}{\fill[accent] (\x,\yy) circle(2.4pt);}
+ \node[fill=white,inner sep=1pt] at (8.65,\yy) {$\cdots$};
+ \node[above=2pt,text=accent] at (8.2,\yy) {$q_{\ll k}$ sites in $A_{\nn}$};
+}
+\draw[accent,densely dashed,->] (6.05,1.69) to[out=210,in=28] (2.75,.45);
+\node[fill=white,inner sep=1.5pt,text=accent,font=\footnotesize] at (4.3,1.03) {same group};
+\draw[accent] (2.45,1.8) circle(4.6pt);
+\end{tikzpicture}
+\caption{One main block per layer for $r=2$ and a fixed column $k$, in separate local coordinates. Only the circled group has a second instrument. The tail group in layer one reappears in the next close pair, with distinct sites. Distances are schematic. Auxiliary and filling blocks are omitted.}
+\label{fig:layers}
+\end{figure}
+
+By \eqref{lo:margins},
+$y_{\ell+1}/P_{\ell k}=N_0^{\nu_\ell-\Delta_k}\ge N_0^{0.97\nu_1}$
+tends uniformly to infinity, and so does the argument of the second
+floor in \eqref{lo:counts}. Both floors retain at least half of their
+arguments for large $n$. Since $q_{\ell k}\le N_0^\nu$ and
+$h_k/N_0^{-H_0+\xi}\le N_0^{-\xi}=o(1)$, each distance involving
+a tail site within its block is at least a constant times
+$N_0^{-H_0+\xi-\nu}$.
+
+\paragraph{Auxiliary pairs and remaining sites.}
+In each layer add $\lfloor N_0^{2+2\nu}\rfloor$ two-site blocks with one
+$A_\ell$ and one $B_\ell$ site at separation $h_*=N_0^{-(1+\nu)/(2a)}$.
+These pairs will force the two group displacements to be nearly
+opposite. The total number of sites used in main blocks satisfies
+\[
+ \sum_{\ell,k}n_{\ell k}(2+q_{\ell k})
+ \lesssim \sum_{\ell,k} w_\ell(\log m)N_0^{2+\nu_\ell+\Delta_k}
+ \le m(\log m)N_0^{2+\nu+0.03\nu_1}=o(n),
+\]
+where $\sum_\ell w_\ell\le1$. The auxiliary pairs use
+$O(r N_0^{2+2\nu})=o(n)$ sites by \eqref{lo:depth}. Allocate the rest
+to $A_{r+1}$ in two-site blocks with separation
+$h_{\rm end}=y_{r+1}^{1/(2a)}$, plus one singleton if necessary.
+There are $\asymp n$ such pairs. We call these pairs and the possible
+singleton the filling blocks, distinguishing them from tails of main
+blocks with the same label.
+
+All diameters are $o(N_0^{-c})$ since $H_0-\xi>c$ with fixed slack
+and $1-3\nu>2ac$. A grid of cubes of side $4N_0^{-c}$ in $[0,1]^D$
+has $\asymp N_0^{Dc}$ cells, more than $n$ for large $n$.
+Translate one block into the center of each of as many cells as needed.
+This gives distinct sites with interblock separation at least $N_0^{-c}$.
+The construction is deterministic and uses all $D$ dimensions for
+placing the blocks.
+
+\subsection{An upper bound for every denominator}
+
+Fix $j$, and take any feasible point of \eqref{eq:plan} for $S_j$.
+Write $B_0-A_0=\diag x+E$, with $A_0\in\cS_{S_j}$ and
+$B_0\in\cS_H$. In any collection of $M$ disjoint blocks there is
+one on which $\eta_i\le M^{-1/2}$ for all sites, since
+$\sum_i\eta_i^2\le1$. On that block, for any $v,w$ supported there
+with $\ell^1$ norms at most two,
+\[
+ |v\T E w|\le 2M^{-1/2}\|v\|_1\|w\|_1\le 8M^{-1/2}.
+\]
+Apply this observation to auxiliary pairs separately at each layer
+and then to the filling pairs. For a pair at distance $h$, testing
+with its difference vector bounds the absolute sum of its displacements
+by $h^{2a}+8M^{-1/2}$, since both quadratic forms lie in $[0,h^{2a}]$.
+The calibration sum contains the term
+$|A_1|\,(u-X_{A_1})^2$, with $|A_1|\ge\lfloor N_0^{2+2\nu}\rfloor$.
+Consequently
+\begin{equation}\label{lo:pairs}
+ \begin{aligned}
+ |X_{A_\ell}+X_{B_\ell}|+|u-X_{A_1}|&\lesssim N_0^{-1-\nu}
+                  &&(1\le\ell\le r),\\
+ |X_{A_{r+1}}|&\lesssim y_{r+1}+n^{-1/2}\lesssim y_{r+1}.
+ \end{aligned}
+\end{equation}
+
+In each layer $\ell$, choose a main block from column $j$ with
+row errors bounded by $n_{\ell j}^{-1/2}\asymp e_{\ell j}$, where
+\[
+ e_{\ell j}=d_j(w_\ell\log m)^{-1/2}.
+\]
+Uniformly, $N_0^{-1-\nu}/e_{\ell j}\le
+N_0^{-0.97\nu}\sqrt{\log m}=o(1)$.
+Write $e=e_{\ell j}$, $P=P_{\ell j}$ and $q=q_{\ell j}$ locally.
+Using the coordinate vectors $e_A,e_B$ of the first two labels,
+form the contrasts
+\[
+ v=e_A-e_B,\qquad w=e_B-q^{-1}\sum_{i\ \mathrm{in\ tail}}e_i .
+\]
+By \eqref{lo:tangency}, $A_0[v]\le d_j/M_n=o(e)$.
+The square root of a positive semidefinite quadratic form is a
+seminorm. Applying its triangle inequality to the average in $w$ gives
+\[
+ A_0[w]\le \rho_j^2 (2N_0^{-H_0+\xi})^{2s_j}
+ \lesssim N_0^{-1+4\xi},
+\]
+since $b_j+2s_j(H_0-\xi)=1+\Delta_j-2s_j(z_j+\xi)+\epsilon_m
+\ge1-4\xi$. By the diagonal identity and \eqref{lo:pairs},
+\[
+ B_0[v]\lesssim e,\qquad
+ B_0[w]\le A_0[w]+|X_{B_\ell}|+|X_{A_{\ell+1}}|/q+Ce .
+\]
+The cross term $v\T(\diag x)w=-X_{B_\ell}$ is essential. Applying
+Cauchy--Schwarz to each positive semidefinite form yields
+\begin{align*}
+ |X_{B_\ell}|
+ &\le Ce+\sqrt{A_0[v]A_0[w]}+\sqrt{B_0[v]B_0[w]}\\
+ &\le Ce+C\sqrt{e\big(N_0^{-1+4\xi}+|X_{A_{\ell+1}}|/q\big)}
+       +C\sqrt{e|X_{B_\ell}|}.
+\end{align*}
+The final term is bounded by $|X_{B_\ell}|/2+C'e$.
+Absorb it and use \eqref{lo:pairs} to bound $|X_{A_\ell}|$ by the
+same expression up to a constant.
+
+To keep the constants uniform as $r$ grows, let
+\[
+ R_\ell=\frac{|X_{A_\ell}|}{y_\ell}\quad(1\le\ell\le r+1),
+ \qquad a_\ell=(w_\ell\log m)^{-1/4},\qquad
+ \delta_n=N_0^{-\nu_1}.
+\]
+Recall that $d_jP=y_\ell^2$ and $q\ge y_{\ell+1}/(2P)$. We have
+$e/y_\ell\le\delta_n$ by \eqref{lo:margins} and
+$N_0^{-1+4\xi}/P\le N_0^{-1.96\nu_1}\le\delta_n$. Hence
+\begin{equation}\label{lo:recur}
+ R_{r+1}\le C,\qquad R_\ell\le C\delta_n+
+        C a_\ell\sqrt{R_{\ell+1}+\delta_n},\qquad 1\le\ell\le r .
+\end{equation}
+Set $p_{r+1}=1$ and $p_\ell=a_\ell\sqrt{p_{\ell+1}}$.
+Backward induction shows $p_\ell\ge(\log m)^{-1/2}$, because
+$a_\ell\ge(\log m)^{-1/4}$. By \eqref{lo:margins},
+$\delta_n=o((\log m)^{-1/2})$. Choose a fixed $C_0$ with
+$C+C\sqrt{C_0+1}\le C_0$. Substituting $R_{\ell+1}\le C_0p_{\ell+1}$
+in \eqref{lo:recur} then gives $R_\ell\le C_0p_\ell$ at every layer.
+In particular the same $C_0$ works through the entire recursion.
+Expansion gives
+\begin{equation}\label{lo:weights}
+ p_1=(\log m)^{-(1-2^{-r})/2}
+       \prod_{\ell=1}^{r}w_\ell^{-2^{-\ell-1}}
+ \le 2(\log m)^{-(1-2^{-r})/2},
+\end{equation}
+because $\sum_{\ell\ge1}\ell 2^{-\ell-1}=1$.
+The geometric weights have two roles. Their sum controls the
+likelihood calculation below, and their weighted product in
+\eqref{lo:weights} is bounded independently of the depth.
+By \eqref{lo:pairs} and Theorem~\ref{thm:benchmark},
+\begin{equation}\label{lo:denom}
+ W(S_j)\lesssim y_1 p_1,\qquad
+ \A_{s_j,\rho_j}\lesssim \frac{y_1}{t}
+             (\log m)^{-(1-2^{-r})/2}\qquad (1\le j\le m).
+\end{equation}
+
+\subsection{A common alternative and an auxiliary Gaussian law}
+
+All outcome trends are zero. Use the evaluation structure as the
+reference and fix $0<\lambda\le 1/48$, independent of $n,K$.
+For the alternative set
+\begin{equation}\label{lo:shift}
+ u'=\lambda y_1,\qquad
+ \tau'=T-u',\qquad \beta'=\frac{T}{\tau'},\qquad
+ (\sigma')^2=1-\beta'u'.
+\end{equation}
+Define $X^0_{A_\ell}=y_\ell$ for $\ell\le r+1$ and
+$X^0_{B_\ell}=-y_\ell$ for $\ell\le r$. In group $b$ replace the
+first instrument error variance by $1+\lambda(y_1-X^0_b)$, keeping
+all other entries of the identity covariance. For large $n$,
+$y_1\le N_0^{-1+\nu}\le t$. Thus $\tau'\in[t,2t]$, $1<\beta'<2$,
+$(\sigma')^2\in[1/2,2]$, and all eigenvalues of the instrument
+error matrices are in $[1/2,2]$. Since
+$\beta'\tau'=T$ and $(\sigma')^2+(\beta')^2\tau'=1+T$,
+the outcome variance and every exposure--outcome covariance are
+unchanged. For the exposure readings at a site in group $b$, the
+reference noise covariance minus the alternative noise covariance is
+\[
+ \lambda X^0_b\,\ind\ind\T,
+\]
+where $\ind$ has as many entries as there are readings. Indeed only
+$A_1$ has two readings and its instrument error covariance is unchanged.
+
+Consider ideal Gaussian priors on the vector of site values of $f$.
+They are centered, independent of the observation noise and independent
+across blocks. At each site the same draw is used in all exposure
+readings. Let $Q$ be an auxiliary observation law with the reference
+structure, let $Q_j$ use that structure and a prior tailored to class
+$j$, and let $Q'$ use the alternative structure. The following
+specification is for the site values before replication. We impose
+the function constraints on $Q_j$ and $Q'$ in a later step. $Q$ is
+only a reference measure for the likelihoods.
+
+\paragraph{Main blocks.}
+In layer $\ell$ and column $k$ put $P=P_{\ell k}$ and $q=q_{\ell k}$.
+Order the coordinates as $A_\ell,B_\ell$ followed by the tail.
+Under $Q$ and $Q'$, respectively, take covariance matrices
+$\lambda M$ and $\lambda M'$, with
+\begin{equation}\label{lo:matrices}
+ M=P\ind\ind\T+4d_ke_Ae_A\T,\qquad
+ M'=M+\diag(y_\ell,-y_\ell,y_{\ell+1}I_q).
+\end{equation}
+The tail block in $M'$ is positive definite. Eliminating it gives
+the Schur complement
+\[
+ P'\ind_2\ind_2\T+\diag(y_\ell+4d_k,-y_\ell),
+ \qquad P'=(P^{-1}+q/y_{\ell+1})^{-1}\ge P/2 ,
+\]
+as follows by applying the tail inverse to its constant vector.
+The first diagonal is positive and the determinant is
+\[
+ 4d_k(P'-y_\ell)-y_\ell^2
+ \ \ge\ y_\ell^2-4d_k y_\ell>0
+\]
+for large $n$, since $d_k P=y_\ell^2$ and $d_k/y_\ell\le\delta_n$.
+This proves positivity. The diagonal change in \eqref{lo:matrices},
+replicated within sites, cancels exactly the noise change in
+\eqref{lo:shift}. Thus $Q$ and $Q'$ give identical full observations
+in distribution on every main block. Under $Q_j$ use $\lambda M$
+except in column $k=j$, where the term $4\lambda d_j e_Ae_A\T$
+is removed at every layer.
+
+\paragraph{Auxiliary pairs.}
+Let $P_*=N_0^{-1+8\nu}$ and $x=\sqrt{P_*+y_\ell}$. Use one
+independent standard normal per pair. Its loadings on the two site
+trends, in the order $A_\ell,B_\ell$, are
+\[
+ \sqrt{\lambda}\,(\sqrt{P_*},\sqrt{P_*})\quad\text{under }Q,Q_j,
+ \qquad
+ \sqrt{\lambda}\,(x,P_*/x)\quad\text{under }Q'.
+\]
+The covariance between the two sites is unchanged. The noise change
+at $A_\ell$ is canceled, including both readings if $\ell=1$.
+The residual variance change at $B_\ell$ and the variance of the
+alternative trend difference are both
+\begin{equation}\label{lo:res}
+ \lambda\frac{y_\ell^2}{P_*+y_\ell}\le \lambda N_0^{-1-6\nu}.
+\end{equation}
+
+\paragraph{Filling blocks.}
+Here $Q,Q_j$ put zero trends, and $Q'$ uses independent Gaussian
+trends of variance $\lambda y_{r+1}$, canceling the change in noise.
+
+Every complete observation covariance has eigenvalues at least
+$1/2$, by the independent instrument and outcome noises. The squared
+Frobenius norm of the covariance difference between $Q'$ and $Q$
+is bounded by $CrN_0^{2+2\nu}N_0^{-2-12\nu}=CrN_0^{-10\nu}$
+by \eqref{lo:res}. After whitening by $Q$ it increases by at most
+a factor of four. If $1+\theta_i$ are the whitened eigenvalues,
+$\max_i|\theta_i|=o(1)$, so the Gaussian divergence is at most
+$C\sum_i\theta_i^2$ by $\theta-\log(1+\theta)\le C\theta^2$
+for $|\theta|\le 1/2$. Pinsker's inequality gives
+\begin{equation}\label{lo:alt}
+ \TV(Q',Q)\lesssim\sqrt r\,N_0^{-5\nu}=o(1).
+\end{equation}
+
+\subsection{The mixture calculation before conditioning}
+
+Put $\bar Q=m^{-1}\sum_{j=1}^m Q_j$. The likelihood ratio
+$L_j=dQ_j/dQ$ depends only on main blocks of column $j$.
+In each such block the covariance decreases by $4\lambda d_j vv\T$,
+where $v$ indicates the instrument coordinates of the $A_\ell$ site.
+In particular $\|v\|_2^2\le 2$. Whitening by the reference block
+covariance $C$ and rotating reduces the change to one normal
+coordinate, whose variance falls from $1$ to $1-z$ with
+$z=4\lambda d_j v\T C^{-1}v\le 16\lambda d_j$. If $Z$ is standard
+normal, the second moment of the likelihood ratio for that coordinate is
+\[
+ \frac{1}{1-z}\,\E\exp\!\left(-\frac{zZ^2}{1-z}\right)
+     =(1-z^2)^{-1/2}.
+\]
+Its logarithm is at most $z^2$ for $z\le 1/2$. Block independence
+and \eqref{lo:counts} therefore imply
+\[
+ \log \E_Q L_j^2
+ \le 256\lambda^2 d_j^2\sum_{\ell=1}^r n_{\ell j}
+ \le \frac{\lambda^2\log m}{4}\sum_{\ell=1}^r w_\ell
+ \le \frac{\log m}{4}.
+\]
+Since $\E_Q L_i L_j=1$ for distinct columns, we obtain
+\begin{equation}\label{lo:mixture}
+ \chi^2(\bar Q,Q)
+ =m^{-2}\sum_{j=1}^m(\E_Q L_j^2-1)\le m^{-3/4},
+ \qquad
+ \TV(\bar Q,Q)\le\tfrac12 m^{-3/8}.
+\end{equation}
+Independence here is a property of the ideal product law $Q$.
+We will transfer \eqref{lo:mixture} by total variation after making
+the priors admissible.
+
+\subsection{Priors supported on the required function classes}
+
+We construct laws $\widetilde Q_j$ generated by priors supported on
+$\B_{s_j,\rho_j}$ and a law $\widetilde Q'$ generated by a prior
+supported on $\Theta$ with slope $\beta'$. Two different modifications
+are needed, since there are order $n$ filling sites on which a
+Gaussian draw of the required variance need not satisfy the increment
+bound.
+
+\paragraph{Gaussian trends on main blocks and auxiliary pairs.}
+For $Q_j$ use the metric bound $F(h)=\rho_j h^{s_j}$, and for $Q'$
+use $F(h)=h^a$, for $0\le h\le 1$. Write $f_i$ for the sampled
+site value. Condition these Gaussian trends on
+\begin{equation}\label{lo:condition}
+ |f_i|\le \tfrac14 F(N_0^{-c}),\qquad
+ |f_i-f_{i'}|\le\tfrac14 F(d(i,i'))
+ \quad\text{for pairs in the same block}.
+\end{equation}
+The amplitude bound applies to every site in these blocks. It will
+also secure all interblock constraints.
+For every $j$,
+\[
+ b_j+2s_j c=1+\Delta_j-2s_j(H_j-c)+\epsilon_m
+ \le 1-90\nu
+\]
+by the choice of $\nu$. Thus $F(N_0^{-c})^2\ge N_0^{-1+90\nu}$
+on either side. All marginal trend variances here are at most
+$C N_0^{-1+8\nu}$ by \eqref{lo:counts}, \eqref{lo:matrices} and
+the auxiliary loadings. To control the remaining conditions we
+verify the within-block increments.
+
+\begin{itemize}
+\item Under $Q_j$ all auxiliary increments vanish. The only nonzero
+main-block increments involve the $A_\ell$ site in a column $k\ne j$.
+Their variance is $4\lambda d_k$. Since $N_0^{-H_0+\xi}/h_k\to\infty$ uniformly, all such distances are at least
+$h_k$, and $F(h_k)^2\ge d_kM_n$ by \eqref{lo:tangency}.
+\item Under $Q'$ the $A_\ell,B_\ell$ increment in a main block has
+variance $4\lambda d_k$, since the two signed diagonal changes cancel.
+Increments involving a tail site have variance at most
+$C y_{\ell+1}$, by cancellation of the common rank-one term.
+The choices of $s_0,\nu,\xi$ give
+$2a(H_0+\xi)<1-90\nu$ and $2a(H_0-\xi+\nu)<1-90\nu$.
+Using the tail distance bound, both types have allowed squared
+increments at least a fixed multiple of $N_0^{-1+90\nu}$.
+\item Under $Q'$ the auxiliary pair increment has variance at most
+$\lambda N_0^{-1-6\nu}$ by \eqref{lo:res}, whereas
+$F(h_*)^2=N_0^{-1-\nu}$.
+\end{itemize}
+A Gaussian tail bound over at most $O(n^2)$ constraints shows that
+\eqref{lo:condition} fails with probability at most
+\begin{equation}\label{lo:tail}
+ \varepsilon_n=Cn^2\exp\{-c'\min(M_n,N_0^{5\nu})\}=o(1)
+\end{equation}
+for a fixed $c'>0$, by \eqref{lo:margins}. Conditioning changes each
+prior by at most $\varepsilon_n$ in total variation. Applying the observation
+kernel cannot increase this distance.
+
+\paragraph{Bounded trends in the filling blocks.}
+The evaluation priors retain their zero values. Under $Q'$ replace the
+independent Gaussian values at the filling sites by independent copies
+of $\sqrt{\lambda y_{r+1}}\,Z_*$, where
+\[
+ \Prb(Z_*=-\sqrt3)=\Prb(Z_*=\sqrt3)=1/6,\qquad
+ \Prb(Z_*=0)=2/3 .
+\]
+There is no replacement on main-block tails. These values have
+amplitude at most $\tfrac14\sqrt{y_{r+1}}\le\tfrac14 F(N_0^{-c})$
+on the alternative side and within-pair differences at most
+$\tfrac12\sqrt{y_{r+1}}=\tfrac12 h_{\rm end}^a$.
+
+For the effect on the observations, $Z_*$ matches the first five
+moments of a standard normal. At any filling site let $\phi_C$ be the
+density of its observation noise vector, and $v$ the unit coordinate
+vector for its only exposure reading. Every translate of
+$\partial_v^6\phi_C$ has $L^1$ norm bounded by
+$\|C^{-1/2}v\|_2^6\|\phi^{(6)}\|_1\le 8\|\phi^{(6)}\|_1$,
+by whitening and rotating, with $\phi$ the standard normal density.
+Taylor expansion of $\phi_C(\cdot-zv)$ through degree five thus has
+an $L^1$ remainder bounded by $C'|z|^6$. Integrating against the
+two shift laws cancels the five nonconstant terms and the constant.
+The total variation cost at one site is $O((\lambda y_{r+1})^3)$.
+Telescoping over independent filling sites gives total cost
+\begin{equation}\label{lo:fillcost}
+ O(n y_{r+1}^3)=O(N_0^{-1+12\nu})=o(1).
+\end{equation}
+
+\paragraph{Extension to the cube.}
+All interblock differences now satisfy
+$|f_i-f_{i'}|\le F(N_0^{-c})/2\le F(d(i,i'))$.
+With $\pi_b$ denoting projection onto $[-b,b]$ and $b=F(1)/2$, take
+\[
+ f(p)=\pi_b\!\left(\min_i\{f_i+F(1\wedge\|p-p_i\|_2)\}\right).
+\]
+The truncated distance raised to the relevant power is a metric.
+The formula therefore preserves the site values and satisfies
+$|f(p)-f(p')|\le F(1\wedge\|p-p'\|_2)$ everywhere. The map from
+site values to the continuous function is measurable, being Lipschitz
+in the uniform norm. For $Q_j$ the resulting function lies in
+$\rho_jH^{s_j}\cap H^a$, since $F(h)\le h^a$ on $[0,1]$.
+For $Q'$ it lies in $H^a$. Thus the claimed priors exist.
+
+\subsection{Refinement and coverage transfer}
+
+If $K>K_0$, split the original groups into exactly $K$ nonempty
+subgroups, possible since $K\le n$. Set the drift bound to zero
+between any two subgroups of the same original group and retain all
+original bounds across groups. Do not change any mask. In
+\eqref{eq:plan}, the displacement variables of these subgroups are
+forced to agree. For each original co-observation term $e$ the
+subgroup counts add to $m_e$, hence
+\[
+ \sum_{e'\mapsto e}m_{e'}\dist(u-X_b,[0,u_e])^2
+       =m_e\dist(u-X_b,[0,u_e])^2 ,
+\]
+where $b$ is the original group. The diagonal vector on the sites
+is unchanged. Thus $W(S)$ is exactly invariant and
+\eqref{lo:denom} holds on the refined design by the uniform benchmark
+upper bound. Copying each original covariance to all its subgroups
+also embeds all our priors in the refined experiment. No equality
+of the full parameter spaces is needed.
+
+Let $\widetilde Q=m^{-1}\sum_j\widetilde Q_j$. Combining
+\eqref{lo:alt}, \eqref{lo:mixture}, \eqref{lo:tail} and
+\eqref{lo:fillcost} gives
+\[
+ \TV(\widetilde Q,\widetilde Q')
+ \le \tfrac12 m^{-3/8}+C\sqrt r\,N_0^{-5\nu}
+      +2\varepsilon_n+CN_0^{-1+12\nu}=o(1).
+\]
+Every honest interval $I$ covers $1$ under $\widetilde Q$ and
+$\beta'$ under $\widetilde Q'$ with probability at least $1-\alpha$
+in each case. Thus under $\widetilde Q$ the probability of covering
+both is at least $1-2\alpha-o(1)$. Since $\alpha<1/2$,
+\[
+ \max_{1\le j\le m}\ \sup_{\theta\in\B_{s_j,\rho_j}}\E_\theta|I|
+ \ \ge\ \E_{\widetilde Q}|I|
+ \ \ge\ (1-2\alpha-o(1))\frac{\lambda y_1}{T-\lambda y_1}
+ \ \gtrsim\ y_1/t .
+\]
+The index attaining the maximum may depend on the interval. Dividing
+by \eqref{lo:denom} for that index gives a ratio at least a constant
+times $(\log m)^{(1-2^{-r})/2}$ on this single design, for every $I$.
+Finally, $\log m=\tfrac14\log\log n+O(1)$ and
+\[
+ \frac{\Lambda_n^{\gamma_K}}{\Lambda_n^{(1-2^{-r})/2}}
+ =\exp\!\left(\tfrac12(2^{-r}-2^{-R})\log\Lambda_n\right)
+ \le e^{1/2}
+\]
+by \eqref{lo:depth}. This proves the lower bound with constants
+independent of $K$. \hfill$\square$
+
+\begin{remark}[Sharpness of the benchmark on the constructed design]
+One can also recover the reverse inequality
+$W(S_j)\gtrsim y_1(\log m)^{-(1-2^{-r})/2}$ directly. This
+calculation is independent of the coverage transfer. Define
+\[
+ t_{r+1}=1,\qquad t_\ell=(t_{\ell+1}/\sqrt{\log m})^{1/2}
+ \quad(1\le\ell\le r)
+\]
+in reverse order. Then $(\log m)^{-1/2}\le t_\ell\le t_{\ell+1}$
+and $t_1=(\log m)^{-(1-2^{-r})/2}$. Take displacements
+$X_{A_\ell}=\lambda t_\ell y_\ell$,
+$X_{B_\ell}=-\lambda t_\ell y_\ell$ where defined, and $u=X_{A_1}$.
+Build two block-diagonal matrices for \eqref{eq:plan}.
+
+On a main block, write $P=P_{\ell k}$, $q=q_{\ell k}$, and let
+\[
+ R'=\big(P^{-1}+q/(t_{\ell+1}y_{\ell+1})\big)^{-1},\qquad
+ d'=\frac{t_\ell^2y_\ell^2}{R'-t_\ell y_\ell}.
+\]
+With $P'$ as in the Schur complement of \eqref{lo:matrices},
+$R'\ge t_{\ell+1}P'$, and $P'>y_\ell$ by the positive determinant
+there. Thus
+\[
+ 0<d'\le\frac{t_\ell^2}{t_{\ell+1}}\frac{y_\ell^2}{P'-y_\ell}
+       \le \frac{4d_k}{\sqrt{\log m}}.
+\]
+Use $\lambda(P\ind\ind\T+d'e_Ae_A\T)+\diag x$ for the rough matrix,
+restricting $x$ to the block. Its Schur complement has positive
+first diagonal and zero determinant by the choice of $d'$.
+For the smooth matrix use $\lambda(P\ind\ind\T+d'e_Ae_A\T)$,
+omitting the term in $d'$ in column $j$ only. The resulting residual
+diagonals have squared sum at most
+$16\lambda^2d_j^2\sum_\ell n_{\ell j}/\log m\le\lambda^2/64$.
+On auxiliary pairs use the covariances given by the reference and
+alternative loadings above with $y_\ell$ replaced by $t_\ell y_\ell$.
+By \eqref{lo:res} the additional squared residuals sum to at most
+$CrN_0^{-10\nu}$. On filling blocks use zero and
+$\lambda y_{r+1}I$ respectively.
+
+The within-block increment bounds on the first two kinds of blocks
+follow from the same variance estimates used in
+\eqref{lo:condition}, since $d'\le 4d_k$ and $t_\ell\le1$.
+On a filling pair the rough increment is $2\lambda y_{r+1}\le
+h_{\rm end}^{2a}$. The diagonal bound $CN_0^{-1+8\nu}$ and the
+interblock slack $N_0^{-1+90\nu}$ ensure the remaining Gram
+constraints. The residual matrix is diagonal, so
+$\eta_i=|E_{ii}|/2$ satisfies the row budget for large $n$.
+Calibration is exact, including after refinement. This is a feasible
+point with the asserted value of $|u|$.
+\end{remark}

@@ -1,0 +1,99 @@
+\section{Introduction}\label{sec:intro}
+Suppose that two instruments record exposure at a monitoring site and that a single response is recorded there. The covariance of the response with either reading identifies the product of the slope and the variance of the latent exposure fluctuation. Can the two readings identify the variance itself? If their errors are independent, their covariance supplies the missing quantity. If the errors are correlated, the same covariance includes an unknown calibration term. The problem is harder still when the second reading is available only at selected sites and the underlying exposure varies across space.
+
+We study the cost of using one confidence interval across many plausible exposure trends. The comparison fixes the covariance parameters when evaluating length. At a fixed reference structure, we compare the expected length on each trend class to the shortest worst-case expected length available to an interval designed for that class. Every interval, including each comparator, must cover slopes throughout a larger model. This requirement makes the comparison meaningful even when the reference slope is fixed. The interval knows the sites, the instruments used at each site, and the error groups, but neither the smoothness nor the radius of the evaluation class.
+
+Our principal finding is that the number of error groups determines a sequence of worst-design exponents. A third group can force a fourth root of an iterated logarithm. A fourth group does not increase that order. The fifth and sixth groups give an exponent of $3/8$, and the exponents continue in pairs. The constants in these comparisons remain bounded as the number of groups increases. The worst designs allowed here may be very irregular. The groups are known labels and need not be connected spatial regions.
+
+\subsection{Related work}
+\paragraph{Replication and calibration.}
+Huwang studied confidence sets in structural errors-in-variables models with partial replication \cite{Huwang95} and asymptotically honest inference in a structural model \cite{Huwang96}. Correlated replicates and the consequences of assuming independence were investigated in \cite{WangCL96}. Liang, H\"ardle and Carroll \cite{LiangHC99} discuss partial replication of an error-prone covariate in a partially linear model. The fixed-design formulation of Cui \cite[eq.~(0.2)]{Cui04} has a particularly close latent-variable structure, with replication of the response as well as the covariate. See also \cite{LiangLi09,ZhaoYou11} for corrected and difference-based estimation, and \cite{Meijer25} for identification with multiple proxies. In our model the response is measured once, the instrument set can vary arbitrarily from site to site, and bounds on the error covariances and on differences of error variances are available. We ask for a length comparison uniform over such designs.
+
+\paragraph{Honesty and adaptation.}
+The benchmark follows the distinction between the coverage class and the class on which length is measured in Cai and Low \cite{CaiLow04} and Cai and Guo \cite[eq.~(2.3)]{CaiGuo17}. Theorem~3 of \cite{CaiLow04} gives an order $\sqrt{1+\log J}$ comparison for $J$ pairwise intersecting convex classes in a Gaussian mean problem. Here $K$ counts error groups, while a discretization of the evaluation classes has $J$ of order at most $\log^2(en)$. Moreover, the slope changes the covariance, and the coverage class is much larger than the union of the evaluation classes. These differences prevent direct use of Gaussian mean results such as \cite{ArmstrongKolesar18}. Under shape constraints even pointwise length comparisons can be possible \cite{CaiLowXia13}. Related risk ratios appear in \cite{AKS25,ShihabHabib26}.
+
+Iterated logarithms already occur in adaptive testing \cite{Spokoiny96,Armstrong15} and inference under monotonicity \cite{KwonKwon26}. In particular, the fourth root in \cite[eq.~(2.4)]{Spokoiny96} multiplies the noise scale in a testing problem. Here it multiplies a class-specific honest length at $K=3,4$. An absolute lower bound at a signal common to all classes can also increase every denominator. For this reason our lower bound needs a separate upper bound on each comparator. The role of repeated observations in the feasibility of honest adaptation has a parallel in matrix completion \cite{Carpentier18}.
+
+\paragraph{Second moments and spatial effects.}
+Unknown mean functions affect variance estimation through squared increments. Moment matching, the dependence on dimension, and adaptation to mean and variance smoothness are developed in \cite{Wang08,CaiLevineWang09,CaiWang08}. Shen et al.\ \cite[Table~1]{Shen20} compare regular and random designs, including the $D/4$ boundary for constant-variance estimation. Testing heteroskedasticity \cite{KotekalKundu} measures deviation from a constant variance and cannot by itself separate two common variance components. Estimation of expected conditional covariance and its use for inference in partially linear models are discussed in \cite[Sec.~3.1]{Liu21}. Quadratic detectors and estimation under covariance uncertainty \cite{JN16,JN18} provide a general framework for the upper-bound argument. For the matching lower bound we need to realize second moments by trends satisfying all the spatial constraints simultaneously.
+
+Spatial residualization and regression with nonspatial variation are studied in \cite{Dupont22,Gilbert25,Wiecha25}. Noisy random fields and spectral experiments give other notions of estimability and risk \cite{DattaStein26,Huang26}. A finite-sample approach for a spatial projection target appears in \cite{Burt25}. In our experiment spatial structure enters through deterministic means and a fixed layout. Sites are independent. Holding both means fixed and varying the slope changes the within-site covariance, so the target differs from a projection of one mean function on another.
+
+\section{Experiment and results}\label{sec:model}
+\subsection{Data and calibration constraints}
+Write $[m]=\{1,\ldots,m\}$. Fix integers $D,L\ge1$, $0<a\le1$ and $0<\alpha<1/2$. A design $\mathcal D$ consists of distinct sites $p_i\in[0,1]^D$, $i\in[n]$, a surjective map $r:[n]\to[K]$, subsets $1\in J_i\subseteq[L]$, and the calibration bounds below. All choices precede the observations. For each site observe
+\begin{equation}\label{eq:model}
+ W_{ij}= f(p_i)+U_i+E_{ij}\quad(j\in J_i),\qquad
+ Y_i=g(p_i)+\beta U_i+\epsilon_i .
+\end{equation}
+The triples $(U_i,E_i,\epsilon_i)$ are independent across sites. Their three components are independent centered Gaussian variables or vectors with variances $\tau,\Sigma_{r(i)},\sigma^2$, respectively. Thus the entries of $E_i\in\mathbb R^L$ may be dependent. With $X_i^\star=f(p_i)+U_i$ we have $Y_i=\beta X_i^\star+(g-\beta f)(p_i)+\epsilon_i$. The constraint on $g$ must be retained under this change of variables.
+
+For $0<s\le1$, $H^s$ denotes the set of real functions on the cube with supremum norm and Euclidean $s$-H\"older seminorm each at most one. A known $0<t\le1/2$ specifies a signal scale. The full model $\Theta$ consists of $f,g\in H^a$ and
+\begin{equation}\label{eq:theta}
+\begin{gathered}
+ t\le\tau\le2t,\quad |\beta|\le2,\quad 1/2\le\sigma^2\le2,\quad
+ I_L/2\preceq\Sigma_r\preceq 2I_L,\\
+ 0\le(\Sigma_r)_{jl}\le u_{r,jl}\le1/4\quad(j<l),\qquad
+ |\omega_r-\omega_q|\le d_{rq},\quad \omega_r=(\Sigma_r)_{11}.
+\end{gathered}
+\end{equation}
+The known symmetric bounds $d_{rq}\in[0,\infty]$ allow equality constraints and absent constraints. No metric assumption on them is needed. At a site with both instruments 1 and 2,
+\[
+ \operatorname{Cov}(Y_i-bW_{i2},W_{i1})
+   =\beta\tau-b\{\tau+(\Sigma_{r(i)})_{12}\}.
+\]
+Consequently inversion without a calibration correction need not give $\beta$. Even these population covariances are unobserved at an individual site.
+
+\subsection{What is optimized}
+Put $T=3t/2$, $V_*=1+T$, $Z_i=W_{i1}$ and $f_i=f(p_i)$.
+For $s\in[a,1]$, $\rho\in[0,1]$ define
+\begin{equation}\label{eq:eval}
+ \B_{s,\rho}=\{\theta\in\Theta:\ \tau=T,\ \beta=\sigma^2=1,\
+ \Sigma_r=I_L\ (\text{all }r),\ g=0,\ f\in H^a\cap\rho H^s\}.
+\end{equation}
+The interval may depend on $\mathcal D,t,a,\alpha,D,L$. Let $\mathcal I_\alpha$ consist of measurable intervals $I$ with
+$\inf_{\theta\in\Theta}\Prb_\theta\{\beta\in I\}\ge1-\alpha$.
+We may restrict to nonempty closed intervals within $[-2,2]$ by taking the closure and intersecting with this range, replacing an empty result by a singleton. Write $|I|$ for length. For each design set
+\begin{align}
+ \A_{s,\rho}&=\inf_{I\in\mathcal I_\alpha}
+               \sup_{\theta\in\B_{s,\rho}}\E_\theta|I|,\label{eq:benchmark}\\
+ \cR_{n,K}&=\sup_{\mathcal D:\,\#\mathrm{groups}=K}
+     \inf_{I\in\mathcal I_\alpha}\ \sup_{s,\rho}
+     \frac{\sup_{\theta\in\B_{s,\rho}}\E_\theta|I|}{\A_{s,\rho}} .
+     \label{eq:risk}
+\end{align}
+Only the second expression takes a supremum over designs. The denominator can use $(s,\rho)$ to select its interval, whereas the numerator must use one interval. If coverage were imposed only on the evaluation classes, the singleton $\{1\}$ would suffice. Even the trend classes need not be nested. In dimension one, if $s_1<s_2$ and $0<\rho_1<\rho_2$, the trend $\rho_1 x^{s_1}$ and the constant $\rho_2$ witness the two noninclusions.
+
+\begin{theorem}\label{thm:main}
+Let $\Lambda_n=1+\log\log(en)$, $R=\fr{(K-1)/2}$ and $\gamma_K=(1-2^{-R})/2$, with natural logarithms except where a base is indicated. For all $n\ge2$, $1\le K\le n$ and $0<t\le1/2$,
+\[
+                  \cR_{n,K}\le C_{D,L,a,\alpha}\Lambda_n^{\gamma_K}.
+\]
+If $L\ge2$, $0<a<\min(1,D/4)$ and $t$ is fixed and positive, then for all sufficiently large $n$, simultaneously for $1\le K\le n$,
+\[
+ c_{D,L,a,\alpha,t}\Lambda_n^{\gamma_K}\le\cR_{n,K}
+      \le C_{D,L,a,\alpha}\Lambda_n^{\gamma_K}.
+\]
+The lower bound uses the freedom to prescribe nonempty groups and zero drift bounds in \eqref{eq:theta}.
+\end{theorem}
+
+The notation $\lesssim$ suppresses only fixed constants, depending on $D,L,a,\alpha$ unless indicated. In the asymptotic lower bound the starting sample size may also depend on $t$. Throughout the paper, an unindexed $C$ or $c$ can change between displays. Write $N=\sqrt{\Lambda_n}$. The table compares the result with the cost $N$ of testing every member of a representative grid at high confidence.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Groups & Depth & Length ratio, up to constants & Grid cost divided by this rate\\
+\midrule
+$1,2$ & $0$ & $1$ & $N$\\
+$3,4$ & $1$ & $\Lambda_n^{1/4}$ & $N^{1/2}$\\
+$5,6$ & $2$ & $\Lambda_n^{3/8}$ & $N^{1/4}$\\
+$7,8$ & $3$ & $\Lambda_n^{7/16}$ & $N^{1/8}$\\
+General $K$ & $R$ & $N^{1-2^{-R}}$ & $\exp(2^{-R}\log N)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, take $R=\fr{\tfrac12\log_2\log N}$ for large $N$ and $K=2R+1$. The grid cost exceeds the asserted rate by at least $\exp(\sqrt{\log N})$. Constants that depend on fixed $K$ would not resolve this comparison. If $2^R\ge1+\log\Lambda_n$, the rate is within a fixed factor of $N$.
+
+\subsection{Proof structure}
+Sections~\ref{sec:benchmark} and \ref{sec:realization} determine the denominator on each design. The upper half gives the grid bound directly. To improve it, Section~\ref{sec:scales} groups variance shifts by magnitude. Each effective step uses two labels of opposite signs and needs a larger positive label, limiting the number of steps to $R$. Section~\ref{sec:tests} derives observable tests. Section~\ref{sec:reconstruction} turns their consequences into a single feasible matrix pair. The key estimate sums reciprocal leaf amplitudes over all groups around a common center. Bounding each group separately could spend the same matrix constraint repeatedly. Section~\ref{sec:lower} constructs designs in which the steps are necessary and divides a common length lower bound by the individual benchmarks.
+
+To see where the exponents come from, ignore the multiplicative constants in the recurrence \eqref{eq:rec} for a moment. Starting at a cost of one, each step replaces the current cost $z$ by $\sqrt{Nz}$. After $R$ steps this gives $N^{1-2^{-R}}$. For growing $K$, dropping the other factors from the recurrence requires justification. Section~\ref{sec:scales} keeps them in the calculation, including the cost of the last segment. The lower bound uses the same sequence of powers to choose the numbers of sites at successive layers.

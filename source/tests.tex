@@ -1,0 +1,847 @@
+\section{Tests on the primary readings}\label{sec:tests}
+
+The tests in this section use only $Z_i=W_{i1}$.  A candidate specifies
+$x_i=X_{r(i)}$ and hence the variance $V_*-x_i$ at every station.  Write
+$D_x=\diag x$ and use the centered square
+\[
+ Q_v=(v^\top Z)^2-V_*\|v\|_2^2,\qquad
+ \E_{\rm cand}Q_v=(v^\top f)^2-D_x[v].
+\]
+Here the subscript $\mathrm{cand}$ means that the specified covariance
+is true, with any admissible mean.  At evaluation the variance is $V_*$
+at every station, so $\E Q_v=(v^\top f)^2$.  Fix one representative in
+\eqref{eq:grid} for the evaluation argument, with
+$S(l)=\rho^2l^{2s}$.  Allow the enlarged mean bounds
+$f f^\top\in C_a\cS_S$, $C_a=64$.  In particular the squared mean
+of a difference from a convex average of controls at distances at most
+$l$ is bounded by $\bar S(l)=C_a S(l)$.  On the candidate side the
+corresponding bound is $4H(l)$, including the case of a distance
+truncated to one.
+
+There are two distinct probability requirements.  At coverage, a true
+candidate only needs to pass the tests assigned to its own labels,
+amplitudes and orders.  At evaluation, the bounds must hold simultaneously
+for all candidates that pass.  We call the tests in the first four
+constructions below \emph{local tests}.  The last construction uses a
+separating quadratic form on three labels.  We keep its cost separate.
+
+\subsection{Geometry and error allocation}
+
+A station with $x_i=-b<0$ is a center.  Let $u_i$ denote its distance
+to the nearest other nonpositive station or to the dummy point, and let
+$\mathcal U_i$ be the open ball of radius $u_i/4$ about $i$.
+Other stations in this ball are positive and will be called leaves.
+For a positive station $p$ write $a_p$ for the distance to the nearest
+other positive station or the dummy.  The latter has zero reading,
+coordinate vector and shift, and distance one.  It wins any tie at the
+distance cap when allowed.  All other ties are broken by station index.
+In particular, a difference with the dummy has squared coefficient norm
+one.
+
+The balls $\mathcal U_i$ are disjoint, as are the balls of radii $a_p/3$
+about positive stations.  Indeed the distance between two centers is at
+least the larger of their nearest-neighbor distances.  A real nearest
+neighbor among stations of one sign (including zero on the nonpositive
+side) has bounded indegree.  Two incoming edges make an angle of at
+least $60^\circ$, by the cosine rule applied to the longer edge, so the
+unit directions have disjoint open balls of radius $1/2$ in a bounded
+region of $\mathbb R^D$.  Consequently each family used below can be
+partitioned into $O_D(1)$ colors with disjoint real supports within
+a color.  For rows centered at negative stations, all the positive
+controls lie in their respective disjoint balls.  Only the center and
+a possible nonpositive nearest neighbor can be shared.  Rows centered at
+positive stations use either a nearest positive neighbor or a witness in
+the disjoint smaller ball.  The graph connecting rows that share a station
+thus has bounded degree, and greedy coloring suffices.  Use one such
+coloring before looking at the data, including across all distance layers
+of a given test. Use the entire potential support of the row for
+coloring, before restricting to any prefix or upper bound on a shift.
+In particular the colors do not vary with the bound used at a node
+of the search tree below.  All count and sum bounds below are first proved within
+a color.  Summing over colors costs a fixed factor.
+
+For a given row family use the failure probability from \eqref{eq:caltest},
+$\alpha_0=\alpha\exp\{-C_0(K+1)^2\}$, with $C_0$ sufficiently large.
+The tests of a true candidate use only its own dyadic shell $B\le b<2B$
+when one is required.  Tests indexed by a shell are used only when
+$b\ge n^{-1/2}$.  We have $B\le1$ since $b=\omega_{r(i)}-1+\tau-T
+\le 1+t/2<2$.  All random splits use fair coins independent of the data,
+independent across disjoint batches within a test, and shared by all
+values of the candidate parameters that use the same split.  Only
+finitely many coins are required.  Within a fixed sign pattern, order,
+segmentation and choice of labels and color, the estimates will involve
+a nonnegative $Z_{\rm loc}$ for each shell or a single such variable
+for a test that uses no shell.  The initial bounds are
+$\|Z_{\rm loc}\|_{L^{16}}\le C\alpha_0^{-C}$, with a separate explicit
+term $J_N=\sqrt{\log(eN^2)}$ in the higher-segment case only.
+
+\begin{proposition}\label{ts:prop}
+The tests in this section, including the three-label tests, reject a
+true candidate with probability at most $\alpha/8$.  At any fixed
+evaluation law as above, the bounds
+\eqref{ts:single}, \eqref{ts:prefix}, \eqref{ts:cap},
+\eqref{ts:term} and \eqref{ts:coarse} below hold for every passing
+candidate.  There is a common random variable $\cZ\ge1$ with
+$\E\cZ^8\le C$ such that, with $E_K=\exp\{C(K+1)^2\}$,
+\begin{equation}\label{ts:local}
+ \begin{aligned}
+ Z_{\rm loc}&\le E_K\cZ &&\text{for tests without a shell},\\
+ Z_{\rm loc}&\le E_K\cZ(1+b/F_b^*)^{1/4}
+       &&\text{for a tested active center with } A\ge1.
+ \end{aligned}
+\end{equation}
+In \eqref{ts:coarse} the same $\cZ$ occurs without $E_K$.
+\end{proposition}
+
+We give the constructions and proof in turn.  Two elementary bounds
+will be useful.  For independent centered variables $\xi_i$ with
+$\|\xi_i\|_{L^p}\le M$, $p\ge2$,
+\begin{equation}\label{ts:mom}
+ \left\|\sum_i v_i\xi_i\right\|_{L^p}\le C_p M\|v\|_2 .
+\end{equation}
+To see this, subtract independent copies by Jensen's inequality, multiply
+the symmetric differences by independent random signs, and condition on
+the differences.  The sign sum has $p$th moment norm bounded by $C_p$
+times the Euclidean norm of its coefficients, by $\cosh z\le e^{z^2/2}$
+and integration of the resulting tail.  The triangle inequality in
+$L^{p/2}$ gives \eqref{ts:mom}.  Also, the centered squares and products
+of the Gaussian differences used below have log moment generating
+functions bounded by $Cz^2$ for $|z|\le c$.  This follows from the
+Gaussian square formula and polarization with Cauchy--Schwarz for
+products.  Their means and variances are uniformly bounded since all
+difference vectors have bounded $\ell_1$ norm.  Exponential Markov
+bounds with $|z|$ proportional to $\min(t',1)$ yield a two-sided
+deviation bound $2\exp\{-c k\min((t')^2,t')\}$ at threshold $t'>0$
+for the average of $k$ such independent centered variables.
+
+\subsection{Ordered differences}
+
+Consider independent rows with distances $l_i$ and statistics $Q_{v_i}$,
+ordered by increasing $l_i$.  In the forward test the candidate means
+are at least $p_0>0$ and evaluation means are at most $C_a S(l_i)$.
+For every dyadic integer $k$ with $p_0\sqrt{k}\ge A_0$ test that the
+first $k$ statistics have average at least $p_0/2$.  In the reverse test
+the candidate means are at most $4H(l_i)-p_0$ and evaluation means
+are nonnegative.  Require the first $k$ statistics to have average
+at most $4H(l_{(k)})-p_0/2$, with $l_{(k)}$ the $k$th distance.
+Zero thresholds cause no test.  By \eqref{ts:mom} with $p=64$, the
+candidate rejection probability is bounded by
+\[
+ C_p\sum_{k:\,p_0\sqrt k\ge A_0,\ k\ \mathrm{dyadic}}
+       (p_0\sqrt k)^{-p}\le C'_p A_0^{-p}.
+\]
+We take $A_0\ge1$ of order $\alpha_0^{-1/64}$ with sufficiently
+large constant here and in the next construction.
+
+Put $J=S$ in the forward test and $J=H$ in the reverse test.  We claim
+that under evaluation, simultaneously for all passing thresholds,
+\begin{equation}\label{ts:single}
+ p_0^2\,\#\{i:J(l_i)<c_1p_0\}\le Z_{\rm loc}^2
+\end{equation}
+for a sufficiently small fixed $c_1>0$.  Let $\Delta_k$ be the
+average minus its expectation and $k_0$ the last dyadic rank with
+$\sqrt k J(l_{(k)})<1$.  Retain the variable
+$\sqrt{k_0}|\Delta_{k_0}|$ if this rank exists, and also retain
+\[
+ \sup_{k:\,\sqrt k J(l_{(k)})\ge1,\ k\ \mathrm{dyadic}}
+       \sqrt k\,(|\Delta_k|-J(l_{(k)}))_+ .
+\]
+Empty suprema of nonnegative quantities are zero.  Both variables have
+bounded $L^{16}$ norm.  For the second, use the uniform 64th moment
+of $\sqrt k\Delta_k$ and sum the 16th moments of the positive parts,
+bounded by $C(\sqrt k J(l_{(k)}))^{-48}$, since the thresholds grow at
+least geometrically.  Write $Z'$ for their sum.
+
+If the count in \eqref{ts:single} is positive, take the last dyadic
+$k$ satisfying $J(l_{(k)})<c_1p_0$.  The count is less than $2k$.
+If $k<k_0$, the next dyadic rank gives $c_1p_0\sqrt{2k}<1$.
+If the test at $k$ was inactive, $p_0\sqrt k<A_0$.  In every remaining
+case the passing inequality at $k$ implies
+\[
+ p_0/2\le (C_a+5)c_1p_0+Z'/\sqrt k .
+\]
+Choosing $c_1$ small gives \eqref{ts:single} with
+$Z_{\rm loc}=C(1+A_0+Z')$.  This argument uses the same ordered rows
+for the whole continuum of $p_0$.
+
+The following is the full list of row types.  Each test is grouped by
+the labels and ranks needed to specify the row and its threshold.
+A missing control makes that row unavailable.
+\begin{itemize}
+\item For a negative center use the difference from its nonpositive
+nearest neighbor or dummy with $p_0=b$.  For the nearest leaf of each
+positive label of shift $y$ in $\mathcal U_i$, use $p_0=(b-y)_+$.
+\item For two distinct leaves of shifts $y_1,y_2<3b/2$ use the
+difference from their average, with distance the larger of the two
+distances and $p_0=b/4$.  The candidate expectation is at least
+$b-(y_1+y_2)/4\ge b/4$.  It suffices to test the first two leaves of
+the same label or the first leaf of each of two different labels,
+since any qualifying pair can be replaced by these at no larger distance.
+\item For a positive station $p$ use the reverse test against the
+nearest other positive station or dummy and, separately, against the
+nearest station of each nonpositive label within the open ball of
+radius $a_p/3$.  With $k'$ the control, use
+$p_0=(x_p+x_{k'})_+$.  For a positive threshold the expectation bound
+follows from $(f_p-f_{k'})^2\le4H(d(p,k'))$.
+\end{itemize}
+The first two types use the forward test.  A row to a nonpositive
+nearest neighbor has candidate mean at least $b$ even if its control
+label varies with the center.
+
+\subsection{A prefix test with two variable endpoints}
+
+Fix a center label, its tested shell $B$, and a positive label of
+shift $y$.  List the leaves of that label in each $\mathcal U_i$
+by increasing distance.  Write $l_{i,q}$ for the distance to the
+$q$th leaf.  If it is missing set $S(l_{i,q})=\infty$, even for
+$\rho=0$.  Denote rounding up to a power of two by $\lceil\cdot\rceil_2$.
+Define
+\[
+ q_0=\lceil\max(1,4y/B)\rceil_2,\qquad Q_B=\lceil16/B\rceil_2 .
+\]
+The candidate determines $q_0$. Since \eqref{eq:shifts} gives
+$y\le 1/2+t/2<1$ and $B<2$, we have $q_0\le Q_B$.
+All dyadic right endpoints
+$q_1\in[q_0,Q_B]$ will be tested.  The consequence under evaluation is
+\begin{equation}\label{ts:prefix}
+ B^2\,\#\{i:S(l_{i,q_0})\le c_2 B\}\le Z_{\rm loc}^2
+\end{equation}
+simultaneously for all passing $q_0$, where $c_2=1/(4C_a)$.
+
+For each dyadic integer $k$ with $B\sqrt k\ge A_0$, a dyadic $q$ is
+available if at least $k$ centers have $q$ leaves.  Among these centers
+take the $k$ smallest $l_{i,q}$, and let $a_q$ be their indicator vector
+divided by $\sqrt k$.  If $q_1$ is available, so is every dyadic
+$q$ in $I=[q_0,q_1]$.  Define
+\[
+ c_I=\mathop{\rm argmin}_{c\in\operatorname{conv}\{a_q:q\in I,\ q\ \mathrm{dyadic}\}}
+           \|c\|_2 .
+\]
+For every such $k$ and available $q_1$ require
+\begin{equation}\label{ts:projection}
+ \sum_i c_{I,i}
+  \left\{(Z_i-\overline Z_i(q_0))^2-V_*(1+q_0^{-1})\right\}
+        \ \ge\ B\sqrt k/2 ,
+\end{equation}
+where the bar averages the first $q_0$ leaf readings.  Terms with
+zero weight are omitted.  Every positive weight has $q_0$ controls.
+Only the weights can depend on the right endpoint.
+
+For either endpoint held fixed, the projected points form a chain
+of projections onto nested convex hulls.  Indeed $c_I\ge0$,
+$\|c_I\|_1=\sqrt k$, $\|c_I\|_2\le1$, and for $I\subset I'$,
+\[
+ \|c_I-c_{I'}\|_2^2\le\|c_I\|_2^2-\|c_{I'}\|_2^2
+\]
+by $\langle c_{I'},c_I-c_{I'}\rangle\ge0$.  For a vector $\xi$
+as in \eqref{ts:mom} with $M=1$, $p>2$, this proves
+\begin{equation}\label{ts:chain}
+ \left\|\sup_{I\ \mathrm{in\ the\ chain}}|c_I^\top\xi|\right\|_{L^p}
+       \le C_p .
+\end{equation}
+In detail, partition $[0,1]$ into nested bins of width $4^{-j}$ for
+the squared projection norm.  Select one representative in each nonempty
+bin and link it to the representative of the parent bin.  The at most
+$4^j$ links at level $j$ have length at most $2^{1-j}$.  The $L^p$ norm
+of the largest absolute increment is at most $C_p4^{j/p}2^{1-j}$
+by \eqref{ts:mom}.  The sum converges, and the coarsest representative
+has bounded moment as well.  The chain is finite and equal squared
+norms imply identical projections, so this bounds the entire chain.
+
+With the true candidate's left endpoint fixed, each summand inside
+braces has mean at least $b-y/q_0\ge3B/4$.  Its centered noise is
+independent across centers and does not vary with $q_1$.  Apply
+\eqref{ts:chain}, using zero for missing rows.  The probability that
+some right endpoint fails is at most $C_p(B\sqrt k)^{-p}$.  Summing
+over the tested $k$ gives $C'_p A_0^{-p}$.
+
+At evaluation, fix $k,q_1$ with at least $k$ centers satisfying
+$S(l_{i,q_1})\le c_2 B$.  At every $q\le q_1$ the $k$ selected
+centers then satisfy $S(l_{i,q})\le c_2 B$.  Hence at any positive
+weight of $c_I$ the mean difference
+$\Delta_i=f_i-\bar f_i(q_0)$ satisfies $\Delta_i^2\le B/4$.
+Write $Z_i=f_i+\zeta_i$.  The centered noise in the braces of
+\eqref{ts:projection} splits into
+\[
+ (\zeta_i^2-V_*)+
+ \left(-2\zeta_i\bar\zeta_i(q_0)+\bar\zeta_i(q_0)^2-V_*/q_0\right)
+ +2\Delta_i\big(\zeta_i-\bar\zeta_i(q_0)\big).
+\]
+The first part is common to all left endpoints and obeys
+\eqref{ts:chain} with the right endpoint fixed.  For each $q_0$
+the weighted second and third parts have moment norms at most
+$C_p q_0^{-1/2}$ and $C_p\sqrt B$ by \eqref{ts:mom}.  Summing the
+first of these bounds over dyadic $q_0$, and the second over at most
+$C(1+\log(1/B))$ choices, gives a constant.  Thus the probability
+that some $q_0\le q_1$ passes \eqref{ts:projection} at these $k,q_1$
+is at most $C_p(B\sqrt k)^{-p}$.
+
+For each tail level $z\ge A_0$ use the first dyadic $k\ge z^2/B^2$
+and the \emph{largest} dyadic $q_1\le Q_B$ having $k$ qualifying
+centers.  This right endpoint is determined by the evaluation geometry
+and $z$ alone.  If none exists, no left endpoint violates the desired
+count at that level.  Otherwise every $q_0$ with count exceeding
+$2z^2/B^2$ lies to its left or coincides with it.  The preceding
+probability bound is $C_p z^{-p}$ for all such left endpoints together.
+Taking $p=64$ and integrating yields \eqref{ts:prefix}, with
+$\|Z_{\rm loc}\|_{L^{16}}\le C(1+A_0)$.
+In particular, outside the counted rows, if $y\ge b/2$ and any
+integer $q$ satisfies $S(l_{i,q})\le c_2B$, then
+$q<q_0\le16y/b$.
+
+\subsection{Testing the cap imposed by the rough trend}
+
+Fix a tested center shell and a positive label of shift $y_v$ with
+$b/2\le y_v<3b/2$.  At each center where it exists, let $v$ be
+the nearest leaf of this label in $\mathcal U_i$ and write
+$h=d(i,v)$, $v_i=e_i-e_v$.  Here and below distances in a row
+may depend on $i$.  Use one of the following lists of outer controls,
+excluding $v$ throughout.
+\begin{itemize}
+\item The nonpositive nearest neighbor or dummy, with $Y_0=0$.
+\item The nearest remaining leaf of a specified positive label in the
+same or a lower segment, with $Y_0=\min(4,UB)$.
+\item All leaves of a specified higher-segment positive label of shift
+$y$, in increasing order of distance, with $Y_0=y$.
+\end{itemize}
+In the second case the presence of $v$ ensures the upper bound $UB$
+for the outer shift.  For an available prefix of length $q$ let $l_q$
+be its maximum distance and write
+$w_q=e_i-q^{-1}\sum_{p\text{ in prefix}}e_p$.
+For a one-element list only $q=1$ is used.
+The goal of this test is
+\begin{equation}\label{ts:cap}
+ \begin{split}
+ & B^2\,\#\{i:H(h)\le B,\ \exists q\ \text{available},\
+             H(h)(S(l_q)+Y_0/q)\le c_3 B^2\}\\
+ &\hspace{30mm}\le C\big(Z_{\rm loc}+\mathbf 1_{\rm higher}J_N\big)^2
+ \end{split}
+\end{equation}
+with a fixed $c_3>0$.
+
+\paragraph{A test for an upper bound on the outer shift.}
+First fix a known upper bound $Y\in[0,4]$ on that shift.
+Let $\zeta>0$ be small enough that $\sqrt{C_a\zeta}\le1/8$.
+Set $P_j=B2^j$, $0\le j\le j_*$, ending at the first
+$P_{j_*}\ge64C_a/\zeta$.  Assign each center with $H(h)\le B$ to a
+layer by
+\[
+ B^2/(2P_j)<H(h)\le B^2/P_j\quad (j<j_*),\qquad
+ H(h)\le B^2/P_{j_*}\quad (j=j_*).
+\]
+In layer $j$ use the single length
+$q_j=\max(1,\lceil4Y/(\zeta P_j)\rceil)$, omitting rows with too few
+controls.  If a row meets the geometric condition in \eqref{ts:cap}
+with $Y$ and $2c_3$ in place of $Y_0$ and $c_3$, a witnessing $q$
+in a nonfinal layer satisfies $Y/q,S(l_q)\le4c_3P_j$.  Choose
+$4c_3\le\zeta/(16C_a)$.  Then $q_j\le q$ and
+$\bar S(l_{q_j})\le\zeta P_j/16$.  In the final layer $q_{j_*}=1$
+and the latter inequality follows from $S\le1$.  Thus every such row
+is retained, including in the single-control cases.
+
+For $A_1\ge1$, order the retained rows in each layer and color by
+$l_{q_j}$ and take successive complete batches of lengths
+\[
+ m_j,\ 2m_j,\ 4m_j,\ldots,\qquad
+ m_j=2\lceil A_1^2 2^{-j}/B^2\rceil .
+\]
+Discard any incomplete final batch.  Within a batch, pair adjacent rows
+and independently assign one member of each pair to the pilot half and
+the other to validation by a fair coin.  Write $w_i=w_{q_j}$ in that
+layer.  Select the batch if the pilot average of $Q_{w_i}$ is at most
+$\zeta P_j/2$.  Pool the validation halves of selected batches across
+layers within the color.  Reject if the pool has at least $A_1^2/B^2$
+rows and its average of
+\[
+           (v_i^\top Z)(w_i^\top Z)-V_*
+\]
+is below $B/2$.  The subtracted covariance is $V_*$ because the
+differences share only the center.  The pilot uses the exact
+$V_*\|w_i\|_2^2$ in $Q_{w_i}$, also when the control is the dummy.
+
+Write $\mu_i=v_i^\top f$ and $\nu_i=w_i^\top f$.  The pilot statistic
+has mean $\nu_i^2+b-y_i/q_j$ on the candidate side, with
+$y_i\le Y$ the outer shift, and $\nu_i^2$ at evaluation.  The
+validation means are respectively $\mu_i\nu_i+b$ and $\mu_i\nu_i$.
+For every complete batch require that the pilot average differs from
+its conditional expectation given the split by at most $\zeta P_j/8$,
+and that the two half-batch averages of $\nu_i^2$ differ by at most
+$\zeta P_j/8$.  For a batch of size $2^d m_j$ the probability of failure
+is at most
+\[
+ C\exp\{-c2^d m_j\min(P_j^2,P_j)\}
+     \le C\exp\{-c' A_1^2 2^{d+j}\}.
+\]
+Indeed the pilot noise is an average of independent centered squares,
+and the second deviation is a sum of bounded independent random signs
+times fixed coefficients.  The last bound uses $P_j\le128 C_a/\zeta$
+and $m_jP_j^2\ge2A_1^2 2^j$.  The sum over the layers and batches is
+at most $C e^{-c A_1^2}$.
+
+On this event every selected batch has validation average of $\nu_i^2$
+at most $\zeta P_j$, because $y_i/q_j\le\zeta P_j/4$ and $b>0$
+under the candidate.  The same conclusion holds at evaluation, where
+every complete batch with $\bar S(l_{q_j})\le\zeta P_j/16$ throughout
+is selected.  On either side $\mu_i^2\le C_a B^2/P_j$ since
+$S\le H$.  Thus the magnitude of the mean of $\mu_i\nu_i$ over each
+selected validation half is at most $\sqrt{C_a\zeta}\,B\le B/8$.
+The good event and pool membership depend only on the split, the pilot
+data and the underlying parameters.  Conditional on the split and
+pilot data, the validation rows remain independent.  The centered
+product bound therefore controls the conditional error probability by
+$C e^{-cA_1^2}$ whenever the pool has the required size.
+
+To see that this size is reached at evaluation if too many rows qualify,
+note that the rows with $\bar S(l_{q_j})\le\zeta P_j/16$ form a prefix.
+For a prefix of length $k_j$, the complete batches in it cover at least
+$(k_j-m_j)/2$ rows, by the doubling of the lengths.  Also
+$\sum_j m_j\le C A_1^2/B^2$ since $j_*+1\le C(1+\log(1/B))$.
+Thus, if the count with $Y$ and $2c_3$ exceeds $C A_1^2/B^2$ for
+a sufficiently large constant, the test passes at evaluation with
+probability at most $C'e^{-c A_1^2}$.  At the true candidate the
+rejection probability has the same bound with no count requirement.
+
+\paragraph{Simultaneous choice of the outer bound.}
+For either single-control case use $Y=Y_0$.  In the remaining case
+$y>8b$, so its upward dyadic rounding is on the grid from $B$ to $4$.
+Form a balanced binary search tree of the grid by recursively splitting
+at a median.  For any candidate use the test at its rounded node and
+at every ancestor with value at least that node's value.  This visits
+at most $C N^2$ nodes, since $B\ge n^{-1/2}/2$ and the grid has
+$O(1+\log n)$ entries.  All visited nodes provide valid upper bounds.
+
+At evaluation fix $A_1$ and the row family.  Take the largest node
+whose count with $Y$ equal to that node's value and threshold $2c_3$
+exceeds $C A_1^2/B^2$.  If there is no such node, rounding by at most
+a factor two rules out a violation of the count at threshold $c_3$.
+Otherwise every violating candidate rounds to this node or to a smaller
+one.  Its lowest common ancestor with the largest violating node has
+a value between the two.  The candidate uses that ancestor, and the
+ancestor's count still exceeds the threshold by monotonicity.  It
+suffices to sum probabilities along the single path from the largest
+violating node to the root.  The path is deterministic at this tail
+level.
+
+Run the tests at $A_1=2^d A_{10}$, $d=0,1,\ldots$, stopping when
+$A_1^2/B^2>n$, where
+\[
+ A_{10}^2=C\{\log(4/\alpha_0)+\mathbf 1_{\rm higher}\log(eN^2)\}.
+\]
+Larger levels cannot give a rejection or a count violation.  The sum of
+the candidate error probabilities along its path over these levels is at
+most $\alpha_0$ for large $C$.  On the evaluation side the probability
+of a passing candidate with count exceeding $C' A_1^2/B^2$ at a given
+level is at most $C''(N^2)^{\mathbf 1_{\rm higher}} e^{-cA_1^2}$.
+For $z\ge1$ take the smallest level above $A_{10}+z$, which is at most
+$2(A_{10}+z)$.  This gives a tail $C e^{-c' z^2}$ for an excess of
+the square root of the left side of \eqref{ts:cap} over
+$C''(A_{10}+z)$, uniformly over all passing candidates.  Separating
+the $J_N$ term proves \eqref{ts:cap} with the claimed local moment
+bound.
+
+\subsection{A terminal test for a single outer control}
+
+For the two single-control types in the preceding construction, keep
+$h,v_i$ as before and put
+\[
+ l=\max(h,l_1),\qquad w_i=w_1/U,\qquad d=B/U,\qquad
+ \delta=(y_v-b)_+,\qquad t_0=\delta/d .
+\]
+Here $d$ without arguments denotes a local amplitude.  In this
+subsection we display the row index on $h_i,l_i$ as needed.  The
+scaling of the outer difference is essential.  It gives
+\[
+ v_i^\top D_x w_i=-b/U\le-d,\qquad
+ D_x[v_i]\le\delta,\qquad D_x[w_i]\le UB/U^2=d .
+\]
+Write $\kappa=1/100$, $C_*=4/\kappa$, $\varepsilon=\kappa/128$,
+$\varepsilon_0=\kappa/1024$.  Use $\epsilon=\varepsilon/C_a$ and
+$\epsilon_0=\varepsilon_0/C_a$ to define the target rows
+\begin{equation}\label{ts:target}
+ \mathcal T=\{i:S(h_i)\le\epsilon d,\quad
+ S(h_i)S(l_i)\le\epsilon^2 d^2,\quad
+ \delta(d+S(l_i))\le\epsilon_0 d^2\}.
+\end{equation}
+We prove that simultaneously for all passing $t_0$ in the fixed family,
+\begin{equation}\label{ts:term}
+ \sum_{i\in\mathcal T}\left(\frac{B^2}{B+S(l_i)}\right)^2
+ \le U^4\sum_{i\in\mathcal T}\left(\frac{d^2}{d+S(l_i)}\right)^2
+ \le U^4 Z_{\rm loc}^2 .
+\end{equation}
+For the proof use the enlarged target set obtained by replacing
+$(S,\epsilon,\epsilon_0)$ by
+$(\bar S,\varepsilon,\varepsilon_0)$ in \eqref{ts:target}.
+
+\paragraph{Eligibility and a maximal inequality.}
+If $t_0>1/C_*$, skip \emph{both} terminal tests for this combination.
+The enlarged target set is then empty.  Otherwise, for
+$0<r\le1$ and $r\ge C_*t_0$, let $\xi_i(r)=v_i+\kappa r w_i$.
+At the true candidate,
+\begin{equation}\label{ts:gain}
+ \E_{\rm cand} Q_{\xi_i(r)}
+ \ge 2\kappa rd-\delta-\kappa^2r^2d
+ \ge \tfrac32\kappa rd .
+\end{equation}
+The variance subtraction in $Q$ includes $2\kappa rV_*/U$ from
+the common center.  Even the choice $r=1$ requires the eligibility
+restriction for this gain bound.
+
+For fixed weights $r_i\in[0,1]$ and any fixed ordering of disjoint
+rows put $Q_i=Q_{\xi_i(r_i)}$ and $\mathcal I_k=\sum_{i\le k}d^2r_i^2$.
+Then
+\begin{equation}\label{ts:mart}
+ \Prb\left(\sup_k\left\{\left|\sum_{i\le k}d r_i(Q_i-\E Q_i)\right|
+             -(\kappa/4)\mathcal I_k\right\}>z\right)
+       \le 2e^{-c z}\quad(z\ge0).
+\end{equation}
+For each sign, exponentiate a small constant $\lambda>0$ times the
+signed sum minus its drift $(\kappa/4)\mathcal I_k$.  With
+$C\lambda\le\kappa/4$, the log moment bound for the centered squares
+makes this a nonnegative supermartingale starting at one.  Stopping at
+the first crossing proves the claim.  It also holds conditionally when
+the weights and ordering are chosen using independent pilot data.
+
+\paragraph{Two sets of prefixes.}
+Require for each prescribed prefix $\mathcal P$ that
+\begin{equation}\label{ts:required}
+  \sum_{i\in\mathcal P}d r_i Q_{\xi_i(r_i)}
+     \ge\kappa\sum_{i\in\mathcal P}d^2 r_i^2-H_*,
+       \qquad H_*=C\log(4/\alpha_0).
+\end{equation}
+First take all prefixes in increasing $l_i$ with $r_i=1$.
+For the second test, form bins $l_i\in(V/2,V]$, $V=1,1/2,1/4,\ldots$.
+Within each bin order by $h_i l_i$ and take successive complete batches
+$J$ of size $2n_j$, $n_j=\lceil A_2 2^j/d^2\rceil$, $j=0,1,\ldots$,
+discarding any incomplete remainder.  Here $A_2\ge16$ is a fixed
+constant chosen below.  Split adjacent pairs as before, using the
+same coins for all $t_0$.  Write
+\[
+ \widehat P_J=\frac1{n_j}\sum_{i\in J_{\rm pil}}Q_{w_i},\qquad
+ r_J=\frac d{d+(\widehat P_J)_+},\qquad
+ H_J=\max_{i\in J}\sqrt{h_i l_i}.
+\]
+Retain batches with $r_J\ge C_*t_0$ and order them by increasing
+$\max\{H_J,Vt_0^{1/(2a)}\}$.  Use all prefixes of complete retained
+batches, taking only their validation rows with $r_i=r_J$.
+The ordering includes a deterministic tie rule, and thus tests the end
+of each entire tied group.  For a true candidate, conditional on the
+split and the pilot data, the validation rows are independent with
+known ordering and weights.  Equations \eqref{ts:gain}--\eqref{ts:mart}
+give a rejection probability at most $\alpha_0/2$ for each test after
+choosing $C$ large.  We combine them by a union bound, without
+conditioning on the outcome of the first test.
+
+\paragraph{One validation chain for all ratios.}
+At evaluation define $R_*$ by $\bar S(R_*)=\varepsilon d$, extending
+the power function beyond one, and put $R_*=\infty$ if $\rho=0$.
+Consider passing values $t_0\le1/C_*$, since all other targets are
+empty.  If none pass, no bound is needed.  For $l_i\le R_*$,
+$\E Q_{\xi_i(1)}\le(1+\kappa)^2\varepsilon d$ because $h_i\le l_i$.
+Use the first test at the last such row and apply \eqref{ts:mart}.
+Since $(1+\kappa)^2\varepsilon<\kappa/4$, we obtain
+\begin{equation}\label{ts:short}
+ d^2\#\{i:l_i\le R_*\}\le Z_1,\qquad
+ \|Z_1\|_{L^p}\le C_p(1+H_*)\quad(p\ge1).
+\end{equation}
+Here $Z_1$ may be a constant times $H_*$ plus a constant times the positive part of the supremum in \eqref{ts:mart}, defined even if no eligible value passes.
+This already suffices if $R_*\ge1$.  Otherwise, in the second test read
+just the prefix at ordering key $R_*$,
+\[
+ \mathcal J_{t_0}=\{J:H_J\le R_*,\
+       t_0\le\min((R_*/V)^{2a},r_J/C_*)\}.
+\]
+Conditional on the splits and pilots, these sets increase as $t_0$
+decreases, so all are prefixes of one ordering of the validation rows.
+In particular $r_J$ does not change with $t_0$.  Applying
+\eqref{ts:mart} once to this ordering and using \eqref{ts:required}
+yields, with $a_J=n_jd^2$,
+\begin{equation}\label{ts:chainbound}
+ \sum_{J\in\mathcal J_{t_0}} G_J\le H_*+Z_2,\qquad
+ G_J=\tfrac34\kappa a_J r_J^2-
+            d r_J\sum_{i\in J_{\rm val}}(\xi_i(r_J)^\top f)^2 ,
+\end{equation}
+where $Z_2$ has a uniform exponential tail.  The bound holds for all
+passing eligible values together.
+
+\paragraph{Pilot errors.}
+For each complete batch put
+\[
+ P_J=\frac{1}{2n_j}\sum_{i\in J}(w_i^\top f)^2,\qquad
+ p_J=1+P_J/d,\qquad I_J=a_J/p_J^2 .
+\]
+Call a batch bad if $|\widehat P_J-P_J|>(d+P_J)/2$.  The random split
+changes the pilot's mean energy by a sum of independent bounded signed
+terms.  Given the split, the remaining pilot deviations are independent
+centered squares of Gaussian variables.  Since $d+P_J$ is bounded, the sign and
+square bounds give
+\begin{equation}\label{ts:bad}
+ \Prb(J\text{ bad})\le C e^{-c n_j(d+P_J)^2}
+                     =C e^{-c a_J p_J^2}.
+\end{equation}
+These events are independent across the batches of this family.
+The validation average of $(w_i^\top f)^2$ is always at most $2P_J$.
+
+If $H_J\le R_*$, then $h_i\le l_i$ and
+\[
+ \bar S(h_i)\le\varepsilon d,\qquad
+ \bar S(h_i)\bar S(l_i)\le\varepsilon^2d^2,\qquad
+ \bar S(h_i)p_J\le \bar S(h_i)(1+4\bar S(l_i)/d)\le2\varepsilon d.
+\]
+The last estimate uses $P_J\le\bar S(V)\le4\bar S(l_i)$.
+A good batch has $1/(2p_J)\le r_J\le 2/p_J$, hence
+\[
+ \frac{1}{n_j}\sum_{i\in J_{\rm val}}(\xi_i(r_J)^\top f)^2
+ \le 2\max_{i\in J}\bar S(h_i)+4\kappa^2r_J^2P_J
+ \le(8\varepsilon+8\kappa^2)d r_J\le\kappa d r_J/4 .
+\]
+Its contribution in \eqref{ts:chainbound} is at least $\kappa I_J/8$.
+For any batch with $H_J\le R_*$ we have $|G_J|\le C a_J p_J$ by the
+same first inequality and $r_J\le1$.  For bins $V\le R_*$, $p_J$
+is bounded and the sum of these absolute bounds is at most $CZ_1$ by
+\eqref{ts:short}.
+
+Introduce the deterministic sets
+\[
+ \mathcal F_{t_0}=\{J:V>R_*,\ H_J\le R_*,\
+       t_0\le(R_*/V)^{2a},\quad t_0\le1/(2C_*p_J)\}.
+\]
+A good batch in $\mathcal F_{t_0}$ belongs to $\mathcal J_{t_0}$.
+For a bad batch, both the loss of this positive contribution and any
+negative contribution when selected can be paid by
+$L_J=C a_Jp_J\mathbf 1_{\{J\ {\rm bad}\}}$ for a fixed large $C$.
+Consequently
+\begin{equation}\label{ts:subtract}
+ \frac{\kappa}{8}\sum_{J\in\mathcal F_{t_0}} I_J
+ \le H_*+Z_2+CZ_1+
+    \sum_{\substack{V>R_*,\ H_J\le R_*\\ t_0\le(R_*/V)^{2a}}}L_J .
+\end{equation}
+
+Number the bins above $R_*$ by $\ell=1,2,\ldots$ in increasing $V$,
+including empty bins, so $V/R_*>2^{\ell-1}$.  Choose a fixed $\ell_0$
+so that $2^{-2a(\ell-1)}\le1/(2C_*\ell^2)$ for every
+$\ell\ge\ell_0$.  Sum all losses with $\ell<\ell_0$ or $p_J>\ell^2$
+into $Z_3$.  For $q\ge1$,
+\[
+ \|L_J\|_{L^q}\le C a_Jp_J e^{-c a_J p_J^2/q}
+\]
+up to a fixed factor by \eqref{ts:bad}.  This is summable over $j$ in
+the first finitely many bins, and over $\ell,j$ for $p_J>\ell^2$,
+using $a_J\ge A_2 2^j$.  Thus $\|Z_3\|_{L^q}\le C_q$.
+Every remaining batch in the sum on the right of
+\eqref{ts:subtract} automatically satisfies $t_0\le1/(2C_*p_J)$ and
+belongs to $\mathcal F_{t_0}$.
+
+For these remaining batches choose $A_2$ large enough that
+\[
+ \E L_J\le \kappa I_J/32,\qquad
+ \E|L_J-\E L_J|^q\le C_q I_J\quad(q=2,3,\ldots).
+\]
+Indeed the ratio in the first estimate is bounded by
+$C p_J^3 e^{-c a_Jp_J^2}$.  For the second, the exponential in
+\eqref{ts:bad} dominates every fixed power of $a_J$ and $p_J$.
+Order these batches with $H_J\le R_*$ by $V$.  Write $M_k$ for the
+partial sum of their centered losses and $V_k$ for the corresponding
+sum of $I_J$.  For any integer $q\ge2$, independence and expansion of
+the $2q$th moment give
+$\E |M_k|^{2q}\le C_q\sum_{m=1}^q V_k^m$.  Each surviving index
+appears at least twice, and its factor is at most a constant times
+$I_J$.  For $u\ge1$ the last index with $V_k\le u$ is deterministic,
+so Doob's maximal inequality gives
+$\E\max_{k:V_k\le u}|M_k|^{2q}\le C_q u^q$.  Splitting at one and then
+at dyadic information levels, for $z\ge1$ we get
+\[
+ \Prb\left\{\sup_k(M_k-\kappa V_k/32)>z\right\}
+ \le C_q z^{-2q}+C_q\sum_{j\ge0}
+       \frac{2^{jq}}{(z+\kappa 2^j/32)^{2q}}
+ \le C'_q z^{-q}.
+\]
+The last inequality follows by splitting at $2^j=z$.
+This controls the centered losses by $\kappa V_k/32+Z_4$ with
+$Z_4$ having all fixed moments.  The remaining sum in
+\eqref{ts:subtract} always uses a prefix of this ordering, taking
+whole bins at ties.  Adding the mean loss and absorbing both drifts
+shows that
+\[
+ \sum_{J\in\mathcal F_{t_0}} I_J\le
+ C(H_*+Z_2+Z_1+Z_3+Z_4)
+\]
+simultaneously for all passing eligible $t_0$.
+
+\paragraph{Returning to individual rows.}
+For each bin $V>R_*$ cut its ordered rows at the last enlarged target,
+skipping the bin if there is none.  Since ordering is by $h_i l_i$,
+all preceding complete batches have $H_J\le R_*$.  The last target
+also gives
+\[
+ t_0\le\frac{4\varepsilon_0}{1+\bar S(V)/d},\qquad
+ t_0\le(4\varepsilon_0/\varepsilon)(R_*/V)^{2s}.
+\]
+As $s\ge a$, $\varepsilon_0\le\min(1/(8C_*),\varepsilon/4)$, and
+$P_J\le\bar S(V)$, these batches all lie in $\mathcal F_{t_0}$.
+The sum of the row weights $d^2/(1+\bar S(l_i)/d)^2$ in each such
+batch is at most $32 I_J$ since $\bar S(V)\le4\bar S(l_i)$.  When at
+least one complete batch precedes the cut, the remaining partial batch
+has size bounded by twice the preceding complete size, and its row
+weights are within a factor 16 of the other weights in that bin.
+If no batch is complete, the cost is at most
+$C A_2(1+\bar S(V)/d)^{-2}$, whose sum over $V>R_*$ is bounded since
+$\bar S(V)/d=\varepsilon(V/R_*)^{2s}\ge\varepsilon(V/R_*)^{2a}$.
+All bins with $V\le R_*$ use \eqref{ts:short}.
+Replacing $\bar S$ by $S$ in the weights costs at most $C_a^2$.
+The original targets are contained in the enlarged ones, and
+$B^2/(B+S(l_i))\le U^2 d^2/(d+S(l_i))$.  This proves \eqref{ts:term}
+with $\|Z_{\rm loc}\|_{L^{16}}\le C(1+H_*)$.
+
+\subsection{Separation on three labels}
+
+We now use a test that pays for the full grid \eqref{eq:grid}.
+The test is needed only for the third type of outer control, a positive
+label in a higher segment.  Fix the ordered triple of labels of the
+negative center, the close leaf $v$, and the higher outer leaves, with
+shifts $-b,y_v,y$.  For the candidate, test every such triple
+with $b\ge n^{-1/2}$, $b/2\le y_v<3b/2$ and $y$ in a higher
+segment, against every representative.  Restrict to \emph{all} stations carrying those
+three labels.  No other signs, groupings, neighborhoods or distance
+orders enter this test.  Our conclusion will be that for every passing
+candidate there are nonnegative numbers $r_{i,v,y}$ such that, for
+each fixed triple and simultaneously for every available outer prefix,
+\begin{equation}\label{ts:coarse}
+ \begin{gathered}
+ \|r_{\cdot,v,y}\|_2\le C\cZ N,\qquad r=r_{i,v,y},\\
+ b\le C r+C\sqrt{(S(h)+\delta+r)\big(S(l_q)+y/q+r\big)} .
+ \end{gathered}
+\end{equation}
+Here $v,y$ in the subscripts denote labels.  The vector can depend
+on the candidate and the evaluation representative, but the \emph{same}
+vector works for all its prefixes.  The norm bound is uniform over
+passing candidates.
+
+\paragraph{Binning and the separating statistic.}
+Use bins for $b,y_v,y$ and the signed difference $y_v-b$.  Keep the
+sign, partition magnitudes from $1/n$ to $4$ by successively doubling
+the lower endpoint, and include a near-zero bin of width $1/n$.  Use a
+fixed convention at endpoints.  Replace the four bin constraints by
+their closed linear inequalities, keeping the signed difference as a
+linear function of the other coordinates.  Let $P$ be the resulting
+polytope of vectors $\bar x$ on the three labels, repeating a single
+shift per label, with magnitudes bounded by four.  Ignore empty
+polytopes.  This relaxation retains the candidate and ensures
+\[
+ b\le2\bar b+2/n,\qquad
+ \bar y\le2y+1/n,\qquad
+ (\bar y_v-\bar b)_+\le2\delta+1/n,
+\]
+where $\bar x$ has shifts $-\bar b,\bar y_v,\bar y$.
+Separate binning of $b$ and $y_v$ alone would allow a gap of order
+$b$ when $\delta=0$.
+
+For each representative and $R_j=2^j C_4N$, $j\ge0$, compare the compact
+convex sets
+\[
+ \{\diag\bar x:\bar x\in P\}
+ \quad\text{and}\quad C_a\cS_H-C_a\cS_S+\cE_{R_j},
+\]
+using the restrictions of the constraints in \eqref{eq:plan} to these
+stations.  If they meet there is no test at this index.  We may stop
+at $R_j\ge2\sqrt n$, since the row errors alone then suffice.
+If they are disjoint, take a strict separating symmetric matrix $M_0$
+normalized to $h(M_0)=1$, so that
+\[
+ \inf_{\bar x\in P}\langle M_0,\diag\bar x\rangle
+     > C_a\sigma_H(M_0)+C_a\sigma_S(-M_0)+2R_j .
+\]
+The last term is the support function of the row error set at $M_0$.
+The expectation of $Z^\top M_0 Z-V_*\tr M_0$ at a true candidate in
+the bin is at most $-C_a\sigma_S(-M_0)-2R_j$, by the mean bound
+$ff^\top\in4\cS_H$.  At evaluation the expectation is at least
+$-C_a\sigma_S(-M_0)$.
+
+Zero the rows of $M_0$ whose absolute row sums exceed $1/N$, together
+with their columns, obtaining $M'$.  The sum of absolute deleted
+entries is at most $2N h(M_0)^2=2N$.  This changes either expectation
+by at most $CN$ and gives $\|M'\|_{\rm op}\le1/N$, $h(M')\le1$.
+Reject candidates in this bin when
+\[
+       Z^\top M'Z-V_*\tr M'>-C_a\sigma_S(-M_0)-R_j .
+\]
+For $C_4$ sufficiently large the threshold is at least $R_j/2$ from
+either expectation.  Equation \eqref{eq:quad} with $w=1$ and $B=N$,
+at an exponential parameter of magnitude $cN$, bounds either error
+by $2\exp(-c'R_jN)$.
+
+Including all representatives, triples, and bins, the number of
+indices at level $j$ is at most $C K^3(1+\log n)^6$.  Its logarithm
+is $O(N^2)$ on the branch under consideration because
+$2^R X_*\le\log N$.  Choosing $C_4$ sufficiently large and summing over
+$j$ makes the candidate rejection probability at most $\alpha/16$.
+At evaluation, for the fixed representative only, the probability that \emph{any}
+separated bin for that representative fails to be rejected at a level $j\ge j_0$ is at most
+$C\exp(-c2^{j_0}N^2)$.  Thus one may take a common random level,
+the first beyond all such failures (zero if none), for which
+$R_j\le C\cZ N$ with $\cZ$ having uniformly bounded moments of each
+fixed order.  At that level every passing bin admits a witness
+\[
+ \bar B-\bar A=\diag\bar x+E,\qquad
+ \bar B\in C_a\cS_H,\quad\bar A\in C_a\cS_S,\qquad
+ |E_{pp'}|\le\eta_p+\eta_{p'},\quad \|\eta\|_2\le C\cZ N .
+\]
+The witnesses for distinct triples need not agree.
+
+\paragraph{One witness for all prefixes.}
+For a passing candidate set $r_{i,v,y}$ to $1/n$ plus the maximum
+$\eta_p$ over the three labels in $\mathcal U_i$, including $i$,
+and put it equal to zero on unavailable rows.  Disjoint balls give
+the norm bound in \eqref{ts:coarse}.  In particular this controls
+the supremum of the norms, with no coordinatewise supremum over
+different candidates.  Use the unscaled outer difference $w_q$.
+Each of $v_i,w_q$ has $\ell_1$ norm at most two, so all bilinear
+errors on these vectors have absolute value at most $8r$.
+Writing $\bar A$ as a Gram matrix and averaging the increments gives
+$\bar A[v_i]\le C_a S(h)$ and $\bar A[w_q]\le C_a S(l_q)$.
+The matrix identity and the bin inequalities yield
+\[
+ \bar B[v_i]\le C_a S(h)+2\delta+9r,\qquad
+ \bar B[w_q]\le C_a S(l_q)+2y/q+9r .
+\]
+The two contrasts share only the center, hence
+$v_i^\top(\diag\bar x)w_q=-\bar b$.  Cauchy--Schwarz for each positive
+semidefinite form bounds $\bar b$ by
+$8r+\sqrt{\bar B[v_i]\bar B[w_q]}+\sqrt{\bar A[v_i]\bar A[w_q]}$.
+Using $b\le2\bar b+2/n$ proves \eqref{ts:coarse}.  No new matrix
+is selected when $q$ changes.
+
+\subsection{Combining the probability bounds}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{ts:prop}]
+For a fixed true candidate the local tests see only one sign pattern,
+order, segmentation and shell per tested center label.  All the ranks,
+endpoints, and levels searched within each construction have already
+been charged.  The remaining choices of row types, labels and colors
+number at most $\exp(C(K+1)^2)$.  Taking $C_0$ large makes the sum of
+their error probabilities at most $\alpha/16$.  Adding the three-label
+tests gives the desired coverage bound.
+
+At evaluation the sign faces, weak orders, segmentations, and choices
+of label tuples, row types and colors still number at most
+$\exp(C(K+1)^2)$.  Indeed the signs have at most $3^{K+1}$ choices,
+and ordering and marking adjacent breaks use at most
+$K!\,4^K$ choices.  The comparisons of positive shifts with $b/2$
+and $3b/2$ add at most $3^{2K^2}$ possibilities.  These choices fix
+the row families, and all continuous local parameters in a shell have already
+been handled simultaneously.  For tests requiring no shell take the
+maximum of their local bounds.  For a tested active label,
+\eqref{eq:active} gives $2B\ge F_b^*>0$.  This extremum depends on
+the fixed sign face and evaluation representative alone.  The maximum
+of the shell variables divided by $(1+B/F_b^*)^{1/4}$ still has
+$L^{16}$ norm at most $C\alpha_0^{-C}$ for each choice, because
+\[
+   \sum_{B\ \mathrm{dyadic}:\,2B\ge F_b^*}
+                (1+B/F_b^*)^{-4}\le C .
+\]
+Taking the remaining finite maximum, dividing by $E_K$ with the
+constant in its exponent sufficiently large, then adding one and the
+three-label random bound, gives the single $\cZ$ in \eqref{ts:local}.
+The separate $J_N$ in \eqref{ts:cap} is deterministic.  This aggregation
+uses no independence between tests and does not enlarge the penalty
+in \eqref{ts:coarse}.
+\end{proof}
