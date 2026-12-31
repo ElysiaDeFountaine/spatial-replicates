@@ -1,0 +1,23 @@
+\clearpage
+\section*{Statement on AI use}
+\phantomsection\addcontentsline{toc}{section}{Statement on AI use}\label{sec:ai-use}
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.58em}
+\noindent OpenAI ChatGPT and Codex were used extensively in the mathematical research and in preparing this preprint. AI agents generated substantial parts of the proposed proof of Theorem~\ref{thm:main}, including the argument for an upper bound with constants independent of $K$. This statement covers the work leading to the English preprint. The records do not identify the model version for every step.
+
+\textbf{Starting point.}
+The researcher supplied earlier manuscripts and supporting files, directed the investigation of the gap for slowly growing $K$, and requested counterexample searches and separate checks of the arguments. The earlier materials already contained the model, the benchmark for a fixed design, the exponent for fixed $K$, a coarser uniform upper bound and a weighted, layered lower bound. The division of human and AI work in those earlier materials is not fully documented here.
+
+\textbf{Benchmark and lower bound (Sections~\ref{sec:benchmark}--\ref{sec:realization} and~\ref{sec:lower}).}
+AI agents examined the earlier proofs and reconstructed the arguments in English. They worked through the second-moment constraints, the realization of bounded random trends and the transfer of coverage between mixtures. For the layered design they checked the allocation of sites, the bound on each class-specific denominator, the support of the priors and the refinement to exactly $K$ groups.
+
+\textbf{Uniform upper bound (Sections~\ref{sec:scales}--\ref{sec:reconstruction}).}
+AI agents developed the division of variance shifts into segments, the within-segment transformation and the recursion~\eqref{eq:rec} that accounts for the cost of the final segment. They derived the three-label test and the simultaneous bound across prefixes in~\eqref{ts:coarse}. They rescaled the outer contrast and made the eligibility condition for the terminal test explicit. In the reconstruction they combined the anchor and active-center arguments, summed errors across segments and derived the joint reciprocal bound~\eqref{eq:invbudget}. They examined how clipping preserves positive semidefiniteness.
+
+\textbf{Counterexamples and checks (Section~\ref{sec:discussion}).}
+A separate AI investigation tested proposed extensions of the earlier methods before the new upper-bound argument was complete. It identified the repeated use of a common matrix constraint when groups were treated separately and a normalized gain of $-3.11$ for an unscaled contrast at $K=5$. AI agents subsequently checked how the revised argument addresses both failures. They wrote and ran Python code for finite examples, algebraic checks and simulations of selected tests, and R code to cross-check selected calculations. These computations do not establish uniform coverage or prove the theorem.
+
+\textbf{Literature, writing and review.}
+AI tools searched for related work, compared assumptions and rates, assembled the references, drafted and revised the English text, and produced the \LaTeX{} source and Figure~\ref{fig:layers}. The search cannot establish priority. Separate AI agents examined proof steps and proposed corrections. This preprint has not undergone external peer review or formal proof verification. No claim is made that a human has independently verified every argument and citation.
+\endgroup
