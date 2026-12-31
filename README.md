@@ -2,8 +2,9 @@
 
 [Read the preprint (PDF)](./spatial-replicates.pdf) · [Download the LaTeX source](./spatial-replicates-latex.zip) · [Browse the source](./source/)
 
-**Preprint · 31 December 2026 · 48 pages**  
-This manuscript has not undergone external peer review.
+**Preprint · 31 December 2026 · 49 pages**
+
+**AI use.** OpenAI ChatGPT and Codex generated substantial parts of the proposed proof of Theorem 2.1. The preprint has not undergone external peer review. [Read the full disclosure below](#statement-on-ai-use) or see [page 47 of the paper](./spatial-replicates.pdf#page=47).
 
 How much longer must a confidence interval be when the smoothness and radius of an exposure trend are unknown? The paper studies a fixed spatial design with independent Gaussian observations across sites. Instruments at the same site can have correlated errors. Their error covariance depends on one of $K$ known groups.
 
@@ -32,7 +33,30 @@ The matching bounds assume a fixed positive signal scale, at least two available
 | 30–37 | Combining the test bounds into one feasible matrix pair |
 | 37–45 | A layered design and a mixture giving the lower bound |
 | 45–46 | Interpretation, failure of a fixed contrast coefficient and open extensions |
-| 47–48 | References |
+| 47 | Statement on AI use |
+| 48–49 | References |
+
+## Statement on AI use
+
+OpenAI ChatGPT and Codex participated in the research, including the development of the argument for an upper bound with constants independent of $K$. This account covers the work leading to the English preprint. The available records do not identify the model version for every step.
+
+**Starting materials and human direction.** The researcher supplied earlier manuscripts and supporting files, directed the investigation of the gap for slowly growing $K$, and requested counterexample searches and separate checks. The earlier materials already contained the model, a benchmark for each design, the exponent for fixed $K$, a coarser upper bound uniform in $K$ and a weighted, layered lower bound. This account cannot fully separate human and AI contributions to those earlier materials.
+
+### Mathematical work
+
+| Part of the paper | Work performed by AI agents |
+| --- | --- |
+| Sections 3–4, fixed-design benchmark | Examined and reconstructed earlier arguments for the second-moment optimization, the realization of bounded random trends and the comparison of mixtures. |
+| Section 5, scales | Developed the segmentation of variance shifts, the nonlinear transformation within each segment and the recursion that accounts for the cost of the last segment. |
+| Section 6, tests | Derived a test on three labels with a single witness across prefixes for a given triple, rescaled the outer contrast and made the eligibility condition for the terminal test explicit. |
+| Section 7, reconstruction | Combined the anchor and active-center arguments, derived the weighted sum of errors across segments and the reciprocal bound on contributions from higher groups, and examined positive semidefiniteness after clipping. |
+| Section 8, layered lower bound | Reconstructed the earlier design and checked the site counts, class-specific denominators, support of the priors, mixture comparisons and refinement to exactly $K$ groups. |
+
+**Counterexamples and numerical work.** Before the new upper-bound argument was complete, a separate AI investigation found failures in proposed extensions of earlier methods. Treating groups separately could spend the same matrix constraint repeatedly. An unscaled contrast at $K=5$ gave a normalized gain of $-3.11$. Section 9 discusses these problems. AI agents later examined how the revised construction handles them. They wrote and ran Python code for finite examples, algebraic checks and simulations of selected tests, and R code to cross-check selected calculations. These checks do not prove the theorem or establish uniform coverage. The accompanying ZIP contains the paper's LaTeX source. The research scripts are outside this repository.
+
+**Literature and manuscript.** AI tools searched for related papers, compared their assumptions and rates, assembled the bibliography, drafted and revised the English manuscript, and produced the LaTeX source and Figure 1. The search cannot establish priority.
+
+**Status of review.** Separate AI agents examined parts of the arguments and proposed corrections. This was an internal AI review. The manuscript has not undergone external peer review or formal proof verification. No claim is made that a human has independently verified every argument and citation.
 
 ## Rebuilding the paper
 
